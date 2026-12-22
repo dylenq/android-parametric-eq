@@ -20,7 +20,7 @@ All notable changes are listed here, in the style of Keep a Changelog.
 ### Changed
 
 - The APK is about a quarter of its old size (R8).
-- Dragging a slider recomposes that slider only, not all of them and the Tone card. Dragging a node no longer recomposes the plot overlay.
+- Dragging a slider recomposes that slider only, not all of them and the Tone card.
 - Edits no longer wait for a save to reach the disk, and the Shizuku grant no longer blocks the screen.
 - Advanced player tracking stops scanning on Android versions that do not list the information it needs.
 
