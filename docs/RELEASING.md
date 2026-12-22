@@ -120,4 +120,5 @@ git push github v<version>
 
 - `core/tests/golden/macos_response.json` (about 2 MB) is needed by the Rust tests and stays in the repository.
 - `spike-tools/` was not renamed on purpose. About 75 files and the project history refer to it by that name.
-- The APK is not minified (about 25 MB). See `docs/MINIFICATION.md` for why and what it would take.
+- The APK is shrunk with R8. Instrumented tests use the debug build, so run `scripts/verify-release-on-emulator.sh` on the release APK. See `docs/MINIFICATION.md`.
+- After a dependency change, update `app/src/main/assets/THIRD-PARTY-NOTICES.txt` by hand: the licenses require those notices in the APK.
