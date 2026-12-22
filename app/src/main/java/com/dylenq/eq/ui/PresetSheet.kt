@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -62,6 +63,9 @@ import kotlinx.coroutines.launch
 
 internal const val USER_KEY_PREFIX = "user:"
 
+/** A two-line snackbar with its margins. */
+private val SNACKBAR_SPACE = 80.dp
+
 /**
  * The preset picker (09-UI-SPEC section 2): a pinned header above a scrolling list of built-in and user
  * presets. Tapping a row applies it and closes the sheet; the "Applied" snackbar is shown by the main Scaffold.
@@ -112,7 +116,8 @@ internal fun PresetSheet(
                         color = MaterialTheme.colorScheme.outlineVariant,
                     )
                 }
-                LazyColumn(Modifier.fillMaxWidth()) {
+                // The space below the last row is where a snackbar shows, so it never covers that row's menu.
+                LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(bottom = SNACKBAR_SPACE)) {
                     item(key = "h-builtin") { SectionHeader("Built-in") }
                     items(builtIns, key = { it.key }) { p -> PresetRow(p, ui, holder, onDismiss, onRename = { show(PresetDialog.Rename, p.key) }, onDelete = { show(PresetDialog.Delete, p.key) }) }
                     item(key = "h-user") { SectionHeader("Your presets") }
