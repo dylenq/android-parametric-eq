@@ -40,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -128,6 +129,8 @@ fun SettingsScreen(
         }
         "Version $app · core ${holder.coreVersion()} · Free software under GPL-3.0"
     }
+    var licensesOpen by rememberSaveable { mutableStateOf(false) }
+    if (licensesOpen) LicensesDialog { licensesOpen = false }
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.surface,
@@ -252,6 +255,7 @@ fun SettingsScreen(
                 item(key = "h-about") { SectionHeader("About") }
                 item(key = "engine-bands") { EngineBandsRow(engineBandsLine) }
                 item(key = "about") { AboutRow(aboutLine) }
+                item(key = "licenses") { LicensesRow { licensesOpen = true } }
             }
         }
     }

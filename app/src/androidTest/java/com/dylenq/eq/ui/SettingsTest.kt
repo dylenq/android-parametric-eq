@@ -165,6 +165,16 @@ class SettingsTest {
         assertFalse(about.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick))
     }
 
+    @Test fun licensesRowShowsTheBundledNotices() {
+        rule.launch(); compose.waitForIdle(); openSettings()
+        compose.onNodeWithTag("settings-list").performScrollToNode(hasTestTag("licenses-row"))
+        compose.onNodeWithTag("licenses-row").performClick()
+        compose.waitUntil(5_000) { existsText("Shizuku-API", sub = true) }
+        compose.onNodeWithTag("licenses-text").performScrollToNode(hasText("Apache License", substring = true))
+        compose.onNodeWithText("Close").performClick(); compose.waitForIdle()
+        assertFalse(exists("licenses-text"))
+    }
+
     @Test fun noFrameDurationOrLatencyControlIsOffered() {
         rule.launch(); compose.waitForIdle(); openSettings()
         assertFalse(existsText("frame", sub = true))

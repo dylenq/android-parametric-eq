@@ -121,7 +121,7 @@ Known limits:
 - The node long-press menu closes when you rotate the phone.
 - Presets, bass and treble, balance and the band-count probe were checked on the emulator only. The emulator accepted the largest grid the probe tries (512 bands), so the smaller-grid fit was exercised with a forced test setting, not on a phone that needs it. Balance was measured on the emulator with test tones, not heard on a phone.
 - A state file saved with presets and then opened by an older build drops the presets the next time that build saves.
-- The APK is not minified and is about 25 MB. See [docs/MINIFICATION.md](docs/MINIFICATION.md).
+- Code shrinking (R8) has been checked on an emulator only. See [docs/MINIFICATION.md](docs/MINIFICATION.md).
 - One service crash was seen once, about a second after Android restarted the service following a `kill -9`, and it could not be reproduced or explained in about 170 test restarts. It is not claimed fixed.
 
 Not checked (none marked as passed):
@@ -249,4 +249,4 @@ The steps to publish are in [docs/RELEASING.md](docs/RELEASING.md). The GitHub w
 
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+GPL-3.0-only. See [LICENSE](LICENSE). The libraries in the APK keep their own licenses: see [THIRD-PARTY-NOTICES.txt](app/src/main/assets/THIRD-PARTY-NOTICES.txt), also under Settings > Licenses in the app.
