@@ -174,6 +174,13 @@ class NumericFieldTest {
         }
     }
 
+    @Test fun nonAsciiDigitsAreInvalid() {
+        // Arabic-Indic and fullwidth "12". Desktop \d is ASCII-only, so BandFieldPathsTest covers the Android crash.
+        for (text in listOf("\u0661\u0662", "\uff11\uff12")) {
+            assertEquals(FieldParse.Invalid(NumericField.INVALID_MESSAGE), freq(text))
+        }
+    }
+
     @Test fun shouldCommitOnlyWhenTextChanged() {
         assertFalse(NumericField.shouldCommit("1.23", "1.23"))
         assertFalse(NumericField.shouldCommit("", ""))

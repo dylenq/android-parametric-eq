@@ -116,6 +116,8 @@ class UiStateHolder(val runtime: EqRuntime, shizuku: ShizukuGateway = NoShizukuG
     private var gestureDepth = 0
     private enum class Source { GRAPHIC, PREAMP, PARAMETRIC, ADD, FIELD, BASS, TREBLE, BALANCE }
     private val openSources = java.util.EnumSet.noneOf(Source::class.java)
+    // Graphic bands with a finger on them: they share Source.GRAPHIC, which closes when the last one lifts.
+    private val heldBands = mutableSetOf<Int>()
 
     /** Opens [source]'s share of the group; a second start from the same source is ignored. */
     private fun beginGesture(source: Source) {
@@ -188,6 +190,7 @@ class UiStateHolder(val runtime: EqRuntime, shizuku: ShizukuGateway = NoShizukuG
 
     fun onBandDragStart(index: Int) = guarded {
         beginGesture(Source.GRAPHIC)
+        heldBands.add(index)
         _ui.update { it.copy(draggingBand = index, lastTouchedBand = index) }
     }
 
@@ -207,7 +210,19 @@ class UiStateHolder(val runtime: EqRuntime, shizuku: ShizukuGateway = NoShizukuG
         refreshCurve()
     }
 
-    fun onBandDragEnd() = closeGesture(Source.GRAPHIC) { it.copy(draggingBand = null) }
+    /** Lifts the finger on band [index]; null lifts them all. */
+    fun onBandDragEnd(index: Int? = null) {
+        synchronized(lock) {
+            if (index == null) heldBands.clear() else heldBands.remove(index)
+            val held = heldBands.lastOrNull()
+            if (held != null) {
+                _ui.update { it.copy(draggingBand = held) }
+                refreshCurve()
+                return
+            }
+        }
+        closeGesture(Source.GRAPHIC) { it.copy(draggingBand = null) }
+    }
 
     // ---- parametric ----------------------------------------------------------------------
 

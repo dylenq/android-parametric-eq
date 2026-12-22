@@ -26,6 +26,8 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -63,10 +65,17 @@ internal const val USER_KEY_PREFIX = "user:"
 /**
  * The preset picker (09-UI-SPEC section 2): a pinned header above a scrolling list of built-in and user
  * presets. Tapping a row applies it and closes the sheet; the "Applied" snackbar is shown by the main Scaffold.
+ * While the sheet is open it shows [snackbar] itself, or its window would cover the messages.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun PresetSheet(ui: EqUiState, holder: UiStateHolder, spec: WindowSpec, onDismiss: () -> Unit) {
+internal fun PresetSheet(
+    ui: EqUiState,
+    holder: UiStateHolder,
+    spec: WindowSpec,
+    snackbar: SnackbarHostState = remember { SnackbarHostState() },
+    onDismiss: () -> Unit,
+) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val builtIns = ui.presets.filter { it.builtin }
     val userPresets = ui.presets.filter { !it.builtin }
@@ -83,42 +92,45 @@ internal fun PresetSheet(ui: EqUiState, holder: UiStateHolder, spec: WindowSpec,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier.semantics { paneTitle = "Presets" }.testTag("preset-sheet"),
     ) {
-        Column(Modifier.fillMaxWidth()) {
+        Box(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth()) {
-                Box(
-                    Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    Text(
-                        "Presets",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                }
-                HeaderActions(ui, holder, spec.largeFont, onSaveAs = { show(PresetDialog.SaveAs) }, onDismiss = onDismiss)
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 8.dp),
-                    color = MaterialTheme.colorScheme.outlineVariant,
-                )
-            }
-            LazyColumn(Modifier.fillMaxWidth()) {
-                item(key = "h-builtin") { SectionHeader("Built-in") }
-                items(builtIns, key = { it.key }) { p -> PresetRow(p, ui, holder, onDismiss, onRename = { show(PresetDialog.Rename, p.key) }, onDelete = { show(PresetDialog.Delete, p.key) }) }
-                item(key = "h-user") { SectionHeader("Your presets") }
-                if (userPresets.isEmpty()) {
-                    item(key = "empty") {
+                Column(Modifier.fillMaxWidth()) {
+                    Box(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
                         Text(
-                            "Save the current sound to reuse it",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).testTag("preset-empty"),
+                            "Presets",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.semantics { heading() },
                         )
                     }
-                } else {
-                    items(userPresets, key = { it.key }) { p -> PresetRow(p, ui, holder, onDismiss, onRename = { show(PresetDialog.Rename, p.key) }, onDelete = { show(PresetDialog.Delete, p.key) }) }
+                    HeaderActions(ui, holder, spec.largeFont, onSaveAs = { show(PresetDialog.SaveAs) }, onDismiss = onDismiss)
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant,
+                    )
+                }
+                LazyColumn(Modifier.fillMaxWidth()) {
+                    item(key = "h-builtin") { SectionHeader("Built-in") }
+                    items(builtIns, key = { it.key }) { p -> PresetRow(p, ui, holder, onDismiss, onRename = { show(PresetDialog.Rename, p.key) }, onDelete = { show(PresetDialog.Delete, p.key) }) }
+                    item(key = "h-user") { SectionHeader("Your presets") }
+                    if (userPresets.isEmpty()) {
+                        item(key = "empty") {
+                            Text(
+                                "Save the current sound to reuse it",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).testTag("preset-empty"),
+                            )
+                        }
+                    } else {
+                        items(userPresets, key = { it.key }) { p -> PresetRow(p, ui, holder, onDismiss, onRename = { show(PresetDialog.Rename, p.key) }, onDelete = { show(PresetDialog.Delete, p.key) }) }
+                    }
                 }
             }
+            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
         }
     }
     val names = ui.presets.map { it.name }

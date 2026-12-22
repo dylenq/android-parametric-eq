@@ -15,6 +15,7 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -96,6 +97,32 @@ class BandFieldPathsTest {
         compose.onNodeWithTag("band-field-freq-2").performScrollTo()
         assertEquals(shown, fieldText("band-field-freq-2"))
         compose.onNodeWithTag("band-field-message-2").assertTextEquals(NumericField.INVALID_MESSAGE)
+    }
+
+    @Test fun nonAsciiDigitsAreRejectedWithoutACrash() {
+        launchParametric()
+        val before = ctrl.snapshot().bands[2].freq
+        typeDraft(2, "\u0661\u0662")
+        assertEquals("\u0661\u0662", fieldText("band-field-freq-2"))
+        assertEquals("the band is unchanged", before, ctrl.snapshot().bands[2].freq, 0f)
+    }
+
+    @Test fun stoppingWithAFocusedFieldCommitsItAndClosesTheUndoGroup() {
+        val scenario = launchParametric()
+        holder.selectBand(2)
+        compose.waitForIdle()
+        val tag = "band-field-freq-2"
+        compose.onNodeWithTag(tag).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.SetText) { it(AnnotatedString("99999")) }
+        compose.waitForIdle()
+        assertTrue("the premise: the focused field holds a gesture open", holder.ui.value.gestureOpen)
+
+        scenario.moveToState(Lifecycle.State.CREATED)
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+
+        assertFalse("the undo group is closed", holder.ui.value.gestureOpen)
+        assertEquals("the draft was committed", 20000f, ctrl.snapshot().bands[2].freq, 0f)
     }
 
     private fun ctrlZ() = compose.onRoot().performKeyInput {

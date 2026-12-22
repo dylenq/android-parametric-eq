@@ -58,7 +58,7 @@ class BandCountTest {
                     state = { ui },
                     onDragStart = holder::onBandDragStart,
                     onChange = holder::onBandDragChange,
-                    onDragEnd = holder::onBandDragEnd,
+                    onDragEnd = { holder.onBandDragEnd(it) },
                     onReset = holder::resetBand,
                     modifier = Modifier.fillMaxWidth().height(320.dp),
                 )

@@ -433,7 +433,7 @@ fun CurveInteractionLayer(
     val reduced = rememberReducedMotion()
     val draggingState = rememberUpdatedState(dragging)
     val grow = remember { Animatable(0f) }
-    val isDragging = draggingState.value() != null
+    val isDragging by remember { derivedStateOf { draggingState.value() != null } }
     LaunchedEffect(isDragging, reduced) {
         val target = if (isDragging) 1f else 0f
         if (reduced) grow.snapTo(target) else grow.animateTo(target, tween(100))

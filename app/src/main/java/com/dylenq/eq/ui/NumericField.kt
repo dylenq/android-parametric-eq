@@ -31,7 +31,8 @@ object NumericField {
     /** Longer text is rejected before any parsing (T-05-13). */
     const val MAX_LENGTH = 16
 
-    private val NUMBER = Regex("^[+-]?(\\d+([.,]\\d*)?|[.,]\\d+)$")
+    // [0-9], not \d: on Android \d also matches non-ASCII digits, which toDouble() rejects with an exception.
+    private val NUMBER = Regex("^[+-]?([0-9]+([.,][0-9]*)?|[.,][0-9]+)$")
 
     /** Trim, minus sign unification, lower case; null when too long. */
     private fun normalise(text: String): String? {

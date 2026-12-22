@@ -86,7 +86,7 @@ fun GraphicSliderPanel(
     state: () -> EqUiState,
     onDragStart: (Int) -> Unit,
     onChange: (Int, Float) -> Unit,
-    onDragEnd: () -> Unit,
+    onDragEnd: (Int) -> Unit,
     onReset: (Int) -> Unit,
     modifier: Modifier = Modifier,
     /** Landscape form: tracks may shrink to 120 dp and the card has no vertical padding (168 dp minimum). */
@@ -210,7 +210,7 @@ private fun SliderRow(
     bubble: BubbleState,
     onDragStart: (Int) -> Unit,
     onChange: (Int, Float) -> Unit,
-    onDragEnd: () -> Unit,
+    onDragEnd: (Int) -> Unit,
     onReset: (Int) -> Unit,
 ) {
     val pitchDp = SliderMath.columnPitch(rowWidthDp, count, fontScale)
@@ -230,16 +230,7 @@ private fun SliderRow(
             val hz = centres.getOrNull(i) ?: continue
             val requester = remember { BringIntoViewRequester() }
             Column(Modifier.width(pitch).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (showGain) {
-                    Text(
-                        gainLabel(state().graphicGainsDb.getOrElse(i) { 0f }, fontScale),
-                        style = MaterialTheme.typography.labelSmall.merge(Tnum).capScale(),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.height(labelRow).clearAndSetSemantics { testTag = "gain-label" },
-                    )
-                }
+                if (showGain) GainLabel(i, state, fontScale, labelRow)
                 VerticalGainSlider(
                     index = i,
                     frequencyHz = hz,
@@ -247,7 +238,7 @@ private fun SliderRow(
                     pitch = pitch,
                     onDragStart = { onDragStart(i) },
                     onChange = { onChange(i, it) },
-                    onDragEnd = onDragEnd,
+                    onDragEnd = { onDragEnd(i) },
                     onReset = { onReset(i) },
                     bubble = bubble,
                     modifier = Modifier
@@ -270,6 +261,20 @@ private fun SliderRow(
         }
         if (scrolls) Spacer(Modifier.width(ScrollEndPadding))
     }
+}
+
+/** One slider's gain label: its own scope, so a change of this band's gain recomposes only this text. */
+@Composable
+private fun GainLabel(index: Int, state: () -> EqUiState, fontScale: Float, height: androidx.compose.ui.unit.Dp) {
+    val db by remember(index, state) { derivedStateOf { state().graphicGainsDb.getOrElse(index) { 0f } } }
+    Text(
+        gainLabel(db, fontScale),
+        style = MaterialTheme.typography.labelSmall.merge(Tnum).capScale(),
+        color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.height(height).clearAndSetSemantics { testTag = "gain-label" },
+    )
 }
 
 /** 24 dp gradients to the card colour on a side that has more content (150 ms; instant when reduced). */

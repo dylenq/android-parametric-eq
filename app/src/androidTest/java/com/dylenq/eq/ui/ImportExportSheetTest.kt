@@ -15,6 +15,8 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -108,6 +110,16 @@ class ImportExportSheetTest {
             assertTrue(n.positionInRoot.x >= 0f && n.positionInRoot.x + n.size.width <= screenPx + 1f)
             assertTrue(n.size.height / d >= 47.5f)
         }
+    }
+
+    @Test fun aMessageWhileTheSheetIsOpenShowsInsideTheSheet() {
+        app.uiHolder().setMode(EqMode.PARAMETRIC)
+        hostSheet(WindowSpec(400, 800))
+        // Stands for a failed import or export, which leaves the sheet open.
+        app.uiHolder().showMessage(ImportExportCopy.NO_PICKER)
+        val inSheet = hasText(ImportExportCopy.NO_PICKER) and hasAnyAncestor(hasTestTag("preset-sheet"))
+        compose.waitUntil(5_000) { compose.onAllNodes(inSheet).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(inSheet).assertIsDisplayed()
     }
 
     @Test fun openDocumentIntentAsksForTextFilesWithoutAStoragePermission() {

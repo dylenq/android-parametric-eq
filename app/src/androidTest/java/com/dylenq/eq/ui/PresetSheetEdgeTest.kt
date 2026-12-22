@@ -73,7 +73,7 @@ class PresetSheetEdgeTest {
         compose.waitForIdle()
         // The stale row's tap is the same call the row makes.
         holder.applyPreset("user:Night")
-        // The snackbar sits behind the modal sheet, so close the sheet to see it.
+        // The message follows the snackbar state back to the main window when the sheet closes.
         compose.onAllNodesWithTag("preset-row-user:Night").assertCountEquals(0)
         Espresso.pressBack()
         compose.waitForIdle()

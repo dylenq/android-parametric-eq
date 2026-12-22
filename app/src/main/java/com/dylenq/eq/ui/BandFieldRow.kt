@@ -45,6 +45,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.dylenq.eq.core.Band
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -125,6 +127,13 @@ internal fun BandFieldRow(
     LaunchedEffect(imeVisible) {
         if (imeWasVisible && !imeVisible && session.focusedCount > 0) focus.clearFocus()
         imeWasVisible = imeVisible
+    }
+
+    // Leaving the app: no frame arrives to end the focus session, and its open group holds back device presets.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (session.focusedCount > 0) focus.clearFocus()
+        // Also when the focus is already gone: its end may be waiting for a frame. An extra end is ignored.
+        session.end()
     }
 
     val stacked = LocalDensity.current.fontScale >= 1.3f || LocalConfiguration.current.screenWidthDp < 340

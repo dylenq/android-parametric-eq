@@ -159,6 +159,34 @@ class UiStateHolderTest {
         assertEquals(10f, h.ui.value.graphicGainsDb[4], 0f)
     }
 
+    @Test fun liftingOneOfTwoSlidersKeepsTheUndoGroupOpen() {
+        val h = newHolder()
+        h.onBandDragStart(2)
+        h.onBandDragStart(5)
+        h.onBandDragChange(2, 3f)
+        h.onBandDragChange(5, 4f)
+        h.onBandDragEnd(2)
+        assertTrue(h.ui.value.gestureOpen)
+        assertEquals(5, h.ui.value.draggingBand)
+        h.onBandDragChange(5, 6f)
+        h.onBandDragEnd(5)
+        assertFalse(h.ui.value.gestureOpen)
+        assertNull(h.ui.value.draggingBand)
+        h.undo()
+        assertEquals(0f, ctrl.snapshot().graphicGainsDb[2], 0f)
+        assertEquals(0f, ctrl.snapshot().graphicGainsDb[5], 0f)
+        assertFalse("both drags are one step", h.ui.value.canUndo)
+    }
+
+    @Test fun endingWithoutABandLiftsEveryFinger() {
+        val h = newHolder()
+        h.onBandDragStart(2)
+        h.onBandDragStart(5)
+        h.onBandDragEnd()
+        assertFalse(h.ui.value.gestureOpen)
+        assertNull(h.ui.value.draggingBand)
+    }
+
     @Test fun dragChangeClampsToCoreLimits() {
         val h = newHolder()
         h.onBandDragStart(0)

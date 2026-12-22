@@ -22,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -93,13 +94,15 @@ fun VerticalGainSlider(
     val curEnd = rememberUpdatedState(onDragEnd)
     val curReset = rememberUpdatedState(onReset)
     val curGain = rememberUpdatedState(gainDb)
+    // gainDb reads the whole UI state; deriving it recomposes and redraws this slider only when its own gain changes.
+    val gain by remember { derivedStateOf { curGain.value() } }
 
     var pressed by remember { mutableStateOf(false) }
     // The bubble is shared by the panel's sliders, so a slider claims it only while pressed.
     val coords = remember { arrayOfNulls<LayoutCoordinates>(1) }
     // While a finger is down this holds the value shown, so the thumb tracks it without waiting for a recomposition.
     var live by remember { mutableStateOf<Float?>(null) }
-    val shown: () -> Float = { live ?: curGain.value() }
+    val shown: () -> Float = { live ?: gain }
 
     val thumbRadius by animateDpAsState(
         if (pressed) 14.dp else 10.dp,
@@ -122,8 +125,8 @@ fun VerticalGainSlider(
     }
 
     val cd = FreqSpeech.format(frequencyHz)
-    val state = GainSpeech.format(curGain.value())
-    val current = curGain.value().coerceIn(SliderMath.MIN_DB, SliderMath.MAX_DB)
+    val state = GainSpeech.format(gain)
+    val current = gain.coerceIn(SliderMath.MIN_DB, SliderMath.MAX_DB)
 
     Box(
         modifier
@@ -210,8 +213,7 @@ fun VerticalGainSlider(
             },
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            val gain = shown()
-            drawGainSlider(gain, thumbRadius.toPx(), pressed, inactive, primary, onPrimary, outline)
+            drawGainSlider(shown(), thumbRadius.toPx(), pressed, inactive, primary, onPrimary, outline)
         }
     }
 }

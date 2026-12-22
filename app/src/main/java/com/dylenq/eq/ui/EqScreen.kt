@@ -140,6 +140,11 @@ fun EqScreen(
         )
     }
 
+    // Kept across recompositions: ToneActions has no equals, so new ones would recompose the Tone card every time.
+    val bassActions = remember(holder) { ToneActions(holder::setBass, holder::bassDragStart, holder::bassDragEnd, holder::resetBass) }
+    val trebleActions = remember(holder) { ToneActions(holder::setTreble, holder::trebleDragStart, holder::trebleDragEnd, holder::resetTreble) }
+    val balanceActions = remember(holder) { ToneActions(holder::setBalance, holder::balanceDragStart, holder::balanceDragEnd, holder::resetBalance) }
+
     // With the IME open (Parametric) the strip, banner and mode row are not composed; their state lives in
     // the holder and the prefs, so they come back unchanged.
     val strip: @Composable () -> Unit = {
@@ -182,9 +187,9 @@ fun EqScreen(
     val tone: @Composable (Boolean) -> Unit = { compact ->
         ToneCard(
             state = { ui },
-            bass = ToneActions(holder::setBass, holder::bassDragStart, holder::bassDragEnd, holder::resetBass),
-            treble = ToneActions(holder::setTreble, holder::trebleDragStart, holder::trebleDragEnd, holder::resetTreble),
-            balance = ToneActions(holder::setBalance, holder::balanceDragStart, holder::balanceDragEnd, holder::resetBalance),
+            bass = bassActions,
+            treble = trebleActions,
+            balance = balanceActions,
             compact = compact,
             largeFont = spec.fontScale >= 1.3f,
         )
@@ -210,7 +215,7 @@ fun EqScreen(
                     state = { ui },
                     onDragStart = holder::onBandDragStart,
                     onChange = holder::onBandDragChange,
-                    onDragEnd = holder::onBandDragEnd,
+                    onDragEnd = { holder.onBandDragEnd(it) },
                     onReset = holder::resetBand,
                     modifier = Modifier.fillMaxSize(),
                     compact = compact,
@@ -242,9 +247,10 @@ fun EqScreen(
                 onOpenPresets = { presetsOpen = true },
             )
         },
-        snackbarHost = { SnackbarHost(snackbar) },
+        // The preset sheet is its own window over this one, so it hosts the snackbars while it is open.
+        snackbarHost = { if (!presetsOpen) SnackbarHost(snackbar) },
     ) { pad ->
-        if (presetsOpen) PresetSheet(ui, holder, spec) { presetsOpen = false }
+        if (presetsOpen) PresetSheet(ui, holder, spec, snackbar) { presetsOpen = false }
         val margin = spec.marginDp.dp
         if (!spec.twoPane) {
             BoxWithConstraints(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.TopCenter) {

@@ -2,6 +2,28 @@
 
 All notable changes are listed here, in the style of Keep a Changelog.
 
+## Unreleased
+
+### Added
+
+- Settings > Licenses shows the notices of the open source software in the app. Earlier APKs did not carry them.
+
+### Fixed
+
+- Typing digits from another script (Arabic or Persian, for example) in a band field crashed the app.
+- Import, export and delete messages were hidden behind the preset list, so a failed export looked like a success.
+- If the audio core failed to load once, the saved settings were set aside and the next start used the defaults.
+- Dragging two graphic sliders at once could fill the undo history with single steps.
+- Leaving the app with a band field focused could hold back a device preset until the app was opened again.
+- An output rate above 192 kHz stopped EQ from attaching. It now falls back to 48 kHz.
+
+### Changed
+
+- The APK is about a quarter of its old size (R8).
+- Dragging a slider recomposes that slider only, not all of them and the Tone card. Dragging a node no longer recomposes the plot overlay.
+- Edits no longer wait for a save to reach the disk, and the Shizuku grant no longer blocks the screen.
+- Advanced player tracking stops scanning on Android versions that do not list the information it needs.
+
 ## 0.3.0 - 2026-11-03
 
 Checked on an Android 17 arm64 emulator only; this version has not been on a physical phone. The release APK is signed with the project's public test key. Real players, a real Shizuku server, real headphones, Bluetooth and USB outputs, cloud storage in the file picker and how any of this sounds are not verified. The README has the full list.
