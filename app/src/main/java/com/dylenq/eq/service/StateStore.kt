@@ -40,11 +40,15 @@ internal fun storeNoticeText(notice: StoreNotice?): String? = when (notice) {
  *
  * A file that loads but had damaged entries (the core counts them) is copied to a `.repaired-` backup
  * before anything can save over it; the live file stays where it is. [copier] makes that copy.
+ *
+ * A failure that is not about the file (the native library not loading, no memory) is thrown from
+ * [open] and the file stays where it is. [loader] reads the file.
  */
 class StateStore(
     private val dir: File,
     private val saver: (EqCore, String) -> Unit = { core, path -> core.save(path) },
     private val copier: (File, File) -> Unit = { from, to -> Files.copy(from.toPath(), to.toPath()) },
+    private val loader: (String) -> EqCore = { EqCore.load(it) },
 ) {
     val file: File get() = File(dir, FILE_NAME)
 
@@ -52,7 +56,7 @@ class StateStore(
         val f = file
         if (!f.exists()) return EqCore() to null
         val core = try {
-            EqCore.load(f.path)
+            loader(f.path)
         } catch (e: EqException.UnsupportedVersion) {
             backup(f, "v${e.v1}")
             return EqCore() to StoreNotice.NewerVersion(e.v1)
@@ -62,6 +66,10 @@ class StateStore(
         } catch (e: EqException) {
             backup(f, "io")
             return EqCore() to StoreNotice.Damaged
+        } catch (e: LinkageError) {
+            throw e
+        } catch (e: VirtualMachineError) {
+            throw e
         } catch (e: Throwable) {
             Log.w(TAG, "unexpected load failure: ${e.javaClass.name}: ${e.message}")
             backup(f, "io")

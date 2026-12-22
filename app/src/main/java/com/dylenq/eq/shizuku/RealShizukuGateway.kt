@@ -5,7 +5,10 @@ import android.content.Context
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.os.IBinder
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import rikka.shizuku.Shizuku
 
@@ -62,12 +65,19 @@ class RealShizukuGateway(private val context: Context) : ShizukuGateway {
             val service = withTimeoutOrNull(10_000) { bound.await() }
                 ?: return GrantResult.Failed("Shizuku did not start the helper in time")
             try {
-                val result = GrantCommand.decode(service.grantDump(context.packageName, GrantCommand.userOf(android.os.Process.myUid())))
-                runCatching { service.destroy() }
-                result
+                // Synchronous binder calls: the helper replies only after `cmd` exits.
+                withContext(Dispatchers.IO) {
+                    val result = GrantCommand.decode(service.grantDump(context.packageName, GrantCommand.userOf(android.os.Process.myUid())))
+                    runCatching { service.destroy() }
+                    result
+                }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 GrantResult.Failed(e.javaClass.simpleName)
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             GrantResult.Failed(e.javaClass.simpleName)
         } finally {

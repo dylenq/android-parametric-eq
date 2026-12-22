@@ -39,7 +39,9 @@ class ThreadTrackScheduler : TrackScheduler {
 /**
  * Decides when to read the session table. A change in playback schedules scans at +250 ms, +1 s and
  * +3 s (the row can appear late); while something plays it also scans every 5 s. An idle phone
- * schedules nothing. The permission is re-checked before every dump.
+ * schedules nothing. The permission is re-checked before every dump. A session table without a uid
+ * column cannot change on this phone, so scanning stops until tracking is turned off or the
+ * permission is lost.
  */
 class TrackingController(
     private val scheduler: TrackScheduler,
@@ -53,6 +55,7 @@ class TrackingController(
     private val tracker = PlayerTracker()
     private var enabled = false
     private var active = 0
+    private var noUid = false
     private var cancels = ArrayList<() -> Unit>()
     private var periodic: (() -> Unit)? = null
 
@@ -61,6 +64,7 @@ class TrackingController(
             if (on == enabled) return
             enabled = on
             if (!on) {
+                noUid = false
                 stopAll()
                 closeAll()
                 sink.setTrackingState(TrackingState.Off)
@@ -91,10 +95,11 @@ class TrackingController(
         synchronized(lock) {
             if (!enabled) return
             if (!permission()) {
+                noUid = false
                 stopAll()
                 closeAll()
                 sink.setTrackingState(TrackingState.NeedsPermission)
-            } else if (cancels.isEmpty() && periodic == null) {
+            } else if (!noUid && cancels.isEmpty() && periodic == null) {
                 sink.setTrackingState(TrackingState.Working(0))
                 burst()
                 if (active > 0) startPeriodic()
@@ -106,13 +111,14 @@ class TrackingController(
 
 
     private fun burst() {
+        if (noUid) return
         for (c in cancels) c()
         cancels = ArrayList()
         for (d in BURST_MS) cancels.add(scheduler.schedule(d) { scan() })
     }
 
     private fun startPeriodic() {
-        if (periodic != null) return
+        if (noUid || periodic != null) return
         periodic = scheduler.schedule(PERIOD_MS) { periodicTick() }
     }
 
@@ -148,6 +154,7 @@ class TrackingController(
         synchronized(lock) {
             if (!enabled) return
             if (!permission()) {
+                noUid = false
                 sink.setTrackingState(TrackingState.NeedsPermission)
                 return
             }
@@ -163,7 +170,13 @@ class TrackingController(
                     sink.setTrackingState(TrackingState.Working(kept.size))
                 }
                 is DumpResult.Denied -> sink.setTrackingState(TrackingState.NeedsReboot)
-                is DumpResult.Unavailable -> sink.setTrackingState(TrackingState.Unsupported(result.reason))
+                is DumpResult.Unavailable -> {
+                    if (result.reason == SessionTable.NO_UID_REASON) {
+                        noUid = true
+                        stopAll()
+                    }
+                    sink.setTrackingState(TrackingState.Unsupported(result.reason))
+                }
             }
         }
     }

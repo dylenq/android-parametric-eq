@@ -8,4 +8,4 @@ private const val FALLBACK_SAMPLE_RATE = 48_000
  * change, for example). The core rejects those rates, so a bad reading would fail every attach.
  */
 fun usableSampleRate(reported: Int): UInt =
-    (if (reported in 8_000..384_000) reported else FALLBACK_SAMPLE_RATE).toUInt()
+    (if (reported in 8_000..192_000) reported else FALLBACK_SAMPLE_RATE).toUInt()

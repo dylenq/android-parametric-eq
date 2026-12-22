@@ -409,9 +409,14 @@ fn write_durably(path: &str, bytes: &[u8]) -> std::io::Result<()> {
     f.sync_all()
 }
 
-/// Writes `<path>.tmp` then renames it over `path`; the previous file survives any failure.
+/// [`write_state`] for a state that is still an [`Inner`].
 pub fn save(path: &str, state: &Inner) -> Result<(), EqError> {
-    let json = serde_json::to_vec_pretty(&PersistedState::from_inner(state))
+    write_state(path, &PersistedState::from_inner(state))
+}
+
+/// Writes `<path>.tmp` then renames it over `path`; the previous file survives any failure.
+pub fn write_state(path: &str, state: &PersistedState) -> Result<(), EqError> {
+    let json = serde_json::to_vec_pretty(state)
         .map_err(|e| EqError::Io(e.to_string()))?;
     let tmp = format!("{path}.tmp");
     if let Err(e) = write_durably(&tmp, &json) {

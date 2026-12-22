@@ -96,6 +96,19 @@ class StateStoreTest {
         assertTrue(baks().single().name.startsWith("eq-state.json.corrupt-"))
     }
 
+    @Test
+    fun a_library_load_failure_throws_and_leaves_the_file_alone() {
+        val bytes = "{\"version\":1}".toByteArray()
+        for (failure in listOf(UnsatisfiedLinkError("dlopen failed"), OutOfMemoryError("test"))) {
+            val store = StateStore(dir, loader = { throw failure })
+            store.file.writeBytes(bytes)
+            val thrown = runCatching { store.open() }.exceptionOrNull()
+            assertEquals(failure, thrown)
+            assertArrayEquals(bytes, store.file.readBytes())
+            assertTrue(baks().isEmpty())
+        }
+    }
+
     // Process-kill hazards at restart: open() must never throw, whatever prefix of a state file is on
     // disk, and a leftover half-written .tmp from an interrupted save must neither be read nor block a save.
     @Test

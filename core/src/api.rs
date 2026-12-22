@@ -112,11 +112,14 @@ pub struct EngineParams {
 #[derive(uniffi::Object)]
 pub struct EqCore {
     inner: Mutex<Inner>,
+    /// Held for a whole save, so two callers cannot share the `.tmp` file or write an older
+    /// state last. Never taken while `inner` is held.
+    save_lock: Mutex<()>,
 }
 
 impl EqCore {
     fn wrap(inner: Inner) -> Arc<Self> {
-        Arc::new(EqCore { inner: Mutex::new(inner) })
+        Arc::new(EqCore { inner: Mutex::new(inner), save_lock: Mutex::new(()) })
     }
 
     fn lock(&self) -> MutexGuard<'_, Inner> {
@@ -146,7 +149,10 @@ impl EqCore {
     }
 
     pub fn save(&self, path: String) -> Result<(), EqError> {
-        persist::save(&path, &self.lock())
+        let _saving = self.save_lock.lock().unwrap_or_else(|e| e.into_inner());
+        // The state lock drops with this statement: edits do not wait for the disk.
+        let state = persist::PersistedState::from_inner(&self.lock());
+        persist::write_state(&path, &state)
     }
 
     /// How many saved entries the load dropped or reset to a default (0 for a clean file and

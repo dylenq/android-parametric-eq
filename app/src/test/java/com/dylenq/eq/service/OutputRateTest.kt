@@ -15,5 +15,7 @@ class OutputRateTest {
         assertEquals(48_000u, usableSampleRate(0))
         assertEquals(48_000u, usableSampleRate(-1))
         assertEquals(48_000u, usableSampleRate(Int.MAX_VALUE))
+        // Above the highest rate the core grid accepts.
+        assertEquals(48_000u, usableSampleRate(384_000))
     }
 }

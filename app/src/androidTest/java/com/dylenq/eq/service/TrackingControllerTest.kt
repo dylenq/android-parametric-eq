@@ -161,4 +161,29 @@ class TrackingControllerTest {
         assertEquals(1, r.dump.calls)
         assertEquals(TrackingState.Working(1), r.sink.state)
     }
+
+    @Test fun aTableWithoutUidIsNotReadAgainUntilTrackingIsTurnedOff() {
+        val r = rig(DumpResult.Unavailable(SessionTable.NO_UID_REASON))
+        r.ctl.setEnabled(true); r.ctl.onPlaybackChanged(1); r.clock.advance(300)
+        assertEquals(1, r.dump.calls)
+        r.ctl.onPlaybackChanged(1)
+        r.ctl.recheckPermission()
+        r.clock.advance(60_000)
+        assertEquals(1, r.dump.calls)
+        assertEquals(0, r.clock.pending())
+        assertEquals(TrackingState.Unsupported(SessionTable.NO_UID_REASON), r.sink.state)
+
+        r.ctl.setEnabled(false)
+        r.ctl.setEnabled(true)
+        r.clock.advance(300)
+        assertEquals(2, r.dump.calls)
+    }
+
+    @Test fun aTransientReadFailureKeepsRetrying() {
+        val r = rig(DumpResult.Unavailable("why"))
+        r.ctl.setEnabled(true); r.ctl.onPlaybackChanged(1); r.clock.advance(3000)
+        val calls = r.dump.calls
+        r.clock.advance(10_000)
+        assertEquals(calls + 2, r.dump.calls)
+    }
 }

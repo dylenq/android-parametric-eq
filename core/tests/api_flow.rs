@@ -727,3 +727,43 @@ fn presets_survive_save_and_load_through_eqcore() {
     assert!(b.preset_modified);
     assert_eq!(b.mode, EqMode::Parametric);
 }
+
+/// The FIFO at `<path>.tmp` holds the save inside its file IO until a reader opens it.
+#[cfg(unix)]
+#[test]
+fn edits_do_not_wait_for_a_save_in_progress() {
+    use std::sync::mpsc;
+    use std::time::Duration;
+
+    let path = std::env::temp_dir()
+        .join(format!("eqcore-{}-slow-save.json", std::process::id()))
+        .to_string_lossy()
+        .into_owned();
+    let tmp = format!("{path}.tmp");
+    let _ = std::fs::remove_file(&tmp);
+    assert!(std::process::Command::new("mkfifo").arg(&tmp).status().unwrap().success());
+    let core = EqCore::new();
+    let saver = {
+        let (core, path) = (core.clone(), path.clone());
+        std::thread::spawn(move || core.save(path))
+    };
+    // Time for the save to reach the blocking open.
+    std::thread::sleep(Duration::from_millis(200));
+    let (done, edited) = mpsc::channel();
+    let editor = {
+        let core = core.clone();
+        std::thread::spawn(move || {
+            core.set_preamp(-3.0).unwrap();
+            done.send(()).unwrap();
+        })
+    };
+    let result = edited.recv_timeout(Duration::from_secs(5));
+    // Release the save before asserting. It may fail: a FIFO cannot be synced.
+    let written = std::fs::read(&tmp).unwrap();
+    let _ = saver.join().unwrap();
+    editor.join().unwrap();
+    let _ = std::fs::remove_file(&tmp);
+    let _ = std::fs::remove_file(&path);
+    assert!(!written.is_empty());
+    assert_eq!(result, Ok(()), "the edit waited for the save");
+}
