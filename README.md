@@ -15,7 +15,19 @@ Download the APK from the [Releases page](https://github.com/dylenq/paraband/rel
 
 </div>
 
-Paraband (called EQ for Android before 0.3.2) shapes the sound of other apps with Android's `DynamicsProcessing` audio effect. You draw a curve, and the effect is attached to the audio sessions of the apps that announce one. An optional setting also reaches players that never announce. It needs no root, no account and no network access.
+## Help test Paraband on Google Play
+
+Paraband is in closed testing on Google Play, with 9 testers on 24 December 2026. Google needs at least 12 testers for 14 days in a row before it can be released there. To help, on Android 9 or later:
+
+1. Join the [Paraband testers group](https://groups.google.com/g/paraband-testers). Only the developer can see the member list.
+2. With the same Google account, open the [test page](https://play.google.com/apps/testing/com.dylenq.eq) and tap "Become a tester".
+3. Install Paraband from the Google Play link on that page, and stay opted in for at least 14 days.
+
+Tell us your phone model, your music app and what happened in an [issue](https://github.com/dylenq/paraband/issues), or email paraband@yeetserver.org.
+
+## What it is
+
+Paraband (called EQ for Android before 0.3.2) shapes the sound of other apps with Android's `DynamicsProcessing` audio effect. You draw a curve, and the effect is attached to the audio sessions of the apps that announce one. An optional setting also reaches players that never announce. It needs no root, no account and no network access. One developer builds it with AI coding tools.
 
 It has a graphic mode (5, 10, 15 or 31 bands, plus or minus 12 dB per slider) and a parametric mode (up to 16 bands: peak, low shelf, high shelf, low pass and high pass, with frequency, gain up to plus or minus 24 dB, and Q). Both modes share a preamp (down to -24 dB), a limiter, bass and treble controls, a left/right balance, and named presets.
 
@@ -71,16 +83,6 @@ The screenshots come from an Android 17 arm64 emulator. `spike-tools/readme-scre
 
 Release 0.3.2 is the first one signed with the project's private release key. It installs over 0.3.1 and earlier, which used a test key, and keeps your settings and presets. A build from source has a different key and will not install over it. To check a downloaded APK, run `apksigner verify --print-certs` and compare the SHA-256 digest with `a54aae63917a6f6b5f968677143a2591ca847642a231f778c4c00434464d3697`.
 
-## Help test Paraband on Google Play
-
-Paraband is in closed testing on Google Play. Google needs at least 12 testers for 14 days in a row before it can be released there. To help, on Android 9 or later:
-
-1. Join the [Paraband testers group](https://groups.google.com/g/paraband-testers). Only the developer can see the member list.
-2. With the same Google account, open the [test page](https://play.google.com/apps/testing/com.dylenq.eq) and tap "Become a tester".
-3. Install Paraband from the Google Play link on that page, and stay opted in for at least 14 days.
-
-Tell us your phone model, your music app and what happened in an [issue](https://github.com/dylenq/paraband/issues), or email paraband@yeetserver.org.
-
 ## First run
 
 1. Open Paraband and allow notifications. Paraband runs as a foreground service so it can stay attached, and the notification is where the bypass switch lives.
@@ -111,7 +113,7 @@ The effect works on blocks of audio. Paraband uses an 85.3 ms block so that narr
 
 ## Limits and what is not verified
 
-The checks below ran on one Android 17 arm64 emulator. The author has also installed 0.2.0 on one phone and used it without problems, but no release since 0.3.0 has been on a physical phone, no structured tests were run on one, and no real player (Spotify, YouTube and so on) has been tested systematically. The list below says what is known to be off and what has not been checked.
+The checks below ran on one Android 17 arm64 emulator. The author has also used 0.2.0 and a 0.3 release on their own phone. In a screen recording of the 0.3 release, Paraband found the music app, the sound changed with the sliders, and the notification turned it off and on. No structured tests were run on a physical phone, and no real player (Spotify, YouTube and so on) has been tested systematically. The list below says what is known to be off and what has not been checked.
 
 Known limits:
 
@@ -214,7 +216,7 @@ The instrumented tests need a running emulator or a connected device:
 
 The first Gradle build compiles the Rust core for all three ABIs and generates the bindings.
 
-CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs clippy, the Rust tests, the unit tests and the debug build on every pull request. It has not run yet. It skips the instrumented tests, which need an emulator with working audio effects.
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs clippy, the Rust tests, the unit tests and the debug build on every pull request. It skips the instrumented tests, which need an emulator with working audio effects.
 
 No toolchain? The [Dockerfile](Dockerfile) is a build environment that runs the same checks and builds the debug APK. It has not been built yet, because the development machine has no Docker. The app is an APK with no server side, so there is no hosting configuration such as `vercel.json`.
 
