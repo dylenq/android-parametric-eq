@@ -6,6 +6,8 @@
 
 **A system-wide equalizer for other apps' audio on a stock Android phone.**
 
+[Website, with an equalizer you can try in your browser](https://dylenq.github.io/paraband/)
+
 Download the APK from the [Releases page](https://github.com/dylenq/paraband/releases/latest). Android 9 or later (minSdk 28). arm64-v8a, armeabi-v7a and x86_64.
 
 <picture>

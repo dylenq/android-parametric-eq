@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use AutoEq on Android without root</title>
+<meta name="description" content="Load an AutoEq headphone correction on Android in four steps with Paraband, a free open-source equalizer. No root needed.">
+<link rel="canonical" href="https://dylenq.github.io/paraband/autoeq-on-android/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../icon-512.png">
+<link rel="preload" href="../fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script src="../menu.js" defer></script>
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paraband">
+<meta property="og:title" content="How to use AutoEq on Android without root">
+<meta property="og:description" content="Load an AutoEq headphone correction on Android in four steps with Paraband, a free open-source equalizer. No root needed.">
+<meta property="og:url" content="https://dylenq.github.io/paraband/autoeq-on-android/">
+<meta property="og:image" content="https://dylenq.github.io/paraband/img/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="An equalizer curve with five blue points, and the words: Draw a curve and your music apps follow it">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HowTo", "name": "How to use an AutoEq headphone profile on Android", "step": [{"@type": "HowToStep", "name": "Pick your headphones", "text": "Open autoeq.app on your phone and choose your model, then the measurement or target you want."}, {"@type": "HowToStep", "name": "Download the file", "text": "Choose “EqualizerAPO ParametricEq” as the equalizer app and download the file. It is a small text file named after your headphones, for example “Sennheiser HD 650 ParametricEq.txt”."}, {"@type": "HowToStep", "name": "Import it", "text": "In Paraband, tap the preset name at the top (“No preset” on a new install), then Import. Pick the file from your Downloads folder."}, {"@type": "HowToStep", "name": "Play something", "text": "The file is saved as a new preset and applied straight away. Your other presets are not changed. Turn the EQ off and on to hear the difference."}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does AutoEq work on Android?", "acceptedAnswer": {"@type": "Answer", "text": "AutoEq makes the settings, but it doesn’t change any sound itself. You need an equalizer that can read its files. Paraband imports ParametricEQ.txt and GraphicEQ.txt."}}, {"@type": "Question", "name": "ParametricEQ or GraphicEQ?", "acceptedAnswer": {"@type": "Answer", "text": "Use ParametricEQ.txt. Each filter becomes a band you can see and edit. A GraphicEQ.txt file is fitted to the number of sliders you have chosen, so it is less exact."}}, {"@type": "Question", "name": "Why is it quieter after I import a file?", "acceptedAnswer": {"@type": "Answer", "text": "AutoEq files usually include a negative preamp, so the boosted parts don’t distort. Turn up the phone’s volume to make up for it."}}, {"@type": "Question", "name": "Do I need root?", "acceptedAnswer": {"@type": "Answer", "text": "No. Paraband uses an effect built into Android 9 and later."}}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="../"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M2 13c4 0 5-9 9-9s6 13 11 13c4 0 4-4 8-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="4" r="4" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/></svg>Paraband</a><a href="../#test">Join the test</a><a href="../#features">Features</a><a href="../#limits">Limits</a><a href="./" aria-current=page>AutoEq guide</a><a href="https://github.com/dylenq/paraband">GitHub</a><details class="menu"><summary>Menu</summary><div><a href="../#test">Join the test</a><a href="../#features">Features</a><a href="../#limits">Limits</a><a href="./" aria-current=page>AutoEq guide</a><a href="https://github.com/dylenq/paraband">GitHub</a></div></details></header>
+<main id="main"><article>
+<h1>How to use AutoEq on Android</h1>
+<p class="lead">AutoEq has correction settings for thousands of headphones, made from measurements. On Android you load them into an equalizer that reads its files. This is how to do it with Paraband, which is free and needs no root.</p>
+<h2>Four steps</h2>
+<ol class="steps"><li><div><h3>Pick your headphones</h3><p>Open <a href="https://autoeq.app">autoeq.app</a> on your phone and choose your model, then the measurement or target you want.</p></div></li><li><div><h3>Download the file</h3><p>Choose “EqualizerAPO ParametricEq” as the equalizer app and download the file. It is a small text file named after your headphones, for example “Sennheiser HD 650 ParametricEq.txt”.</p></div></li><li><div><h3>Import it</h3><p>In Paraband, tap the preset name at the top (“No preset” on a new install), then Import. Pick the file from your Downloads folder.</p></div></li><li><div><h3>Play something</h3><p>The file is saved as a new preset and applied straight away. Your other presets are not changed. Turn the EQ off and on to hear the difference.</p></div></li></ol>
+<h2>If you don’t hear a change</h2>
+<p>Look at the line under the preset name. If it says “Waiting for audio”, Paraband hasn’t found your player yet. Start playback after Paraband is open. If it still isn’t found, look in Settings. Player tracking needs a one-time permission from a computer or the Shizuku app. Global mode needs no permission, but some phones may reject it.</p>
+<p>Importing sets bass, treble and balance to zero, so you hear the correction on its own. Anything you change afterwards is added on top. Undo brings back the sound you had before.</p>
+<h2>If a file won’t import</h2>
+<p>It has to be plain UTF-8 text. If a file straight from AutoEq is refused, please <a href="https://github.com/dylenq/paraband/issues">report it</a> with the headphone’s name.</p>
+<h2>Questions</h2>
+<div class="faq"><details><summary>Does AutoEq work on Android?</summary><p>AutoEq makes the settings, but it doesn’t change any sound itself. You need an equalizer that can read its files. Paraband imports ParametricEQ.txt and GraphicEQ.txt.</p></details><details><summary>ParametricEQ or GraphicEQ?</summary><p>Use ParametricEQ.txt. Each filter becomes a band you can see and edit. A GraphicEQ.txt file is fitted to the number of sliders you have chosen, so it is less exact.</p></details><details><summary>Why is it quieter after I import a file?</summary><p>AutoEq files usually include a negative preamp, so the boosted parts don’t distort. Turn up the phone’s volume to make up for it.</p></details><details><summary>Do I need root?</summary><p>No. Paraband uses an effect built into Android 9 and later.</p></details></div>
+<h2>Get Paraband</h2>
+<p>It is being tested on Google Play, and more testers are welcome. You can also install the APK from GitHub.</p>
+<div class="actions"><a class="btn primary" href="../#test">Join the Google Play test</a><a class="btn quiet" href="https://github.com/dylenq/paraband/releases/latest">Download the APK</a></div>
+</article></main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="../">Home</a><a href="../autoeq-on-android/">AutoEq on Android</a><a href="https://github.com/dylenq/paraband">Source code</a><a href="https://github.com/dylenq/paraband/releases/latest">Download the APK</a><a href="https://github.com/dylenq/paraband/blob/main/PRIVACY.md">Privacy policy</a><a href="https://dylenq.github.io/macos-parametric-eq/">EQ for Mac</a><a href="mailto:paraband@yeetserver.org">Email</a></nav>
+<p>Paraband is free software under the GPL-3.0 license, made by one developer with AI coding tools. This site sets no cookies and has no analytics. Android and Google Play are trademarks of Google LLC. Paraband is not affiliated with Google, AutoEq or Shizuku.</p></div></footer>
+</body>
+</html>
