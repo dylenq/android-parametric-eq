@@ -65,11 +65,11 @@ The screenshots come from an Android 17 arm64 emulator. `spike-tools/readme-scre
 
 ## Install
 
-1. Download `EQ-0.3.0-TESTSIGNED.apk` from the Releases page.
+1. Download `EQ-0.3.1-TESTSIGNED.apk` from the Releases page.
 2. Open it on your phone. Android asks you to allow installs from your browser or file manager ("unknown sources"). Play Protect may also show a notice about an app it has not seen before.
-3. Or install it from a computer with `adb install EQ-0.3.0-TESTSIGNED.apk`.
+3. Or install it from a computer with `adb install EQ-0.3.1-TESTSIGNED.apk`.
 
-Release 0.3.0 is signed with the project's test key, not a private release key. Anyone who builds the project can sign with that key, so only download it from this repository's Releases page. A later release signed with a private key will not install over it: uninstall first, which deletes saved settings and presets. To check a downloaded APK, run `apksigner verify --print-certs` and compare the SHA-256 digest with the fingerprint published with the release.
+Release 0.3.1 is signed with the project's test key, not a private release key. Anyone who builds the project can sign with that key, so only download it from this repository's Releases page. A later release signed with a private key will not install over it: uninstall first, which deletes saved settings and presets. To check a downloaded APK, run `apksigner verify --print-certs` and compare the SHA-256 digest with the fingerprint published with the release.
 
 ## First run
 
@@ -101,7 +101,7 @@ The effect works on blocks of audio. EQ uses an 85.3 ms block so that narrow fil
 
 ## Limits and what is not verified
 
-The checks below ran on one Android 17 arm64 emulator. The author has also installed 0.2.0 on one phone and used it without problems, but 0.3.0 has not been on a physical phone, no structured tests were run on one, and no real player (Spotify, YouTube and so on) has been tested systematically. The list below says what is known to be off and what has not been checked.
+The checks below ran on one Android 17 arm64 emulator. The author has also installed 0.2.0 on one phone and used it without problems, but neither 0.3.0 nor 0.3.1 has been on a physical phone, no structured tests were run on one, and no real player (Spotify, YouTube and so on) has been tested systematically. The list below says what is known to be off and what has not been checked.
 
 Known limits:
 
@@ -245,7 +245,7 @@ A real release needs your own keystore. Create one with `scripts/create-keystore
 
 ### Releasing
 
-The steps to publish are in [docs/RELEASING.md](docs/RELEASING.md). The GitHub workflow in `.github/workflows/release.yml` has never completed a run: it needs the release-key secrets, which are not set up yet. Releases 0.2.0 and 0.3.0 were published by hand with the test-signed APK. When it does run, the workflow creates a draft release.
+The steps to publish are in [docs/RELEASING.md](docs/RELEASING.md). The GitHub workflow in `.github/workflows/release.yml` has never completed a run: it needs the release-key secrets, which are not set up yet. Releases 0.2.0, 0.3.0 and 0.3.1 were published by hand with the test-signed APK. When it does run, the workflow creates a draft release.
 
 ## License
 

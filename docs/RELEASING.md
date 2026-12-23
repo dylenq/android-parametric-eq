@@ -1,6 +1,6 @@
 # Releasing EQ for Android
 
-Releases 0.2.0 and 0.3.0 were published by hand with test-signed APKs, from github.com/dylenq/android-parametric-eq (the git remote is named `github`). No private release keystore exists yet and the three secrets below are not set. These are the steps for a first properly signed release. `<version>` is the `versionName` in `app/build.gradle.kts`.
+Releases 0.2.0, 0.3.0 and 0.3.1 were published by hand with test-signed APKs, from github.com/dylenq/android-parametric-eq (the git remote is named `github`). No private release keystore exists yet and the three secrets below are not set. These are the steps for a first properly signed release. `<version>` is the `versionName` in `app/build.gradle.kts`.
 
 Until then, a test-signed release must keep the same key, or it will not install over the last one. `scripts/release-apk.sh --test` creates a new key in any checkout that has none, including a new worktree, so copy `build/test-signing/EQ-TEST-ONLY.jks` from the main checkout first. Its certificate SHA-256 is `deb1b68a6740b154e5a33f4f74ed8b2e7f0cdd15d40d3a76150b332079e5ceb9`; compare it with the line the script prints.
 
