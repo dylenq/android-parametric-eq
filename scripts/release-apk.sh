@@ -31,6 +31,7 @@ KEYTOOL="$JAVA_HOME/bin/keytool"
 
 TEST_DIR="$ROOT/build/test-signing"
 TEST_JKS="$TEST_DIR/EQ-TEST-ONLY.jks"
+OLD_CERT=deb1b68a6740b154e5a33f4f74ed8b2e7f0cdd15d40d3a76150b332079e5ceb9
 # Throwaway key password: fixed, non-secret, used for nothing else (must match app/build.gradle.kts).
 TEST_PW="eq-test-only-not-a-secret"
 
@@ -72,6 +73,21 @@ VCODE="$("$BT/aapt2" dump badging "$APK_SRC" | sed -n "s/.*versionCode='\([^']*\
 [ -n "$VERSION" ] || fail "could not read versionName from the APK"
 OUT="build/release/Paraband-${VERSION}${SUFFIX}.apk"
 cp "$APK_SRC" "$OUT"
+
+# Releases up to 0.3.1 used the test key. The lineage (public, not a secret) proves that key handed over to the
+# release key, so the APK installs over them. v1 and v2 would need the old key; minSdk 28 only needs v3.
+if [ "$TEST" = "0" ]; then
+  prop() { [ -f keystore.properties ] && sed -n "s/^$1=//p" keystore.properties | head -1 || true; }
+  KS="$(prop storeFile)"; KS="${KS:-${EQ_KEYSTORE_FILE:-}}"
+  ALIAS="$(prop keyAlias)"; ALIAS="${ALIAS:-${EQ_KEY_ALIAS:-}}"
+  ROTATE_PW="$(prop storePassword)"; export ROTATE_PW="${ROTATE_PW:-${EQ_KEYSTORE_PASSWORD:-}}"
+  "$BT/apksigner" sign --lineage signing/release.lineage --rotation-min-sdk-version 28 \
+    --v1-signing-enabled false --v2-signing-enabled false --v4-signing-enabled false \
+    --ks "$KS" --ks-key-alias "$ALIAS" --ks-pass env:ROTATE_PW "$OUT" || fail "could not sign with the lineage"
+  unset ROTATE_PW
+  "$BT/apksigner" lineage --in "$OUT" --print-certs 2>/dev/null | grep -q "$OLD_CERT" || fail "the APK has no lineage from the test key"
+  echo "lineage: installs over releases signed with the test key"
+fi
 
 SIGN_OUT="$("$BT/apksigner" verify --verbose --print-certs "$OUT" 2>&1)" || { echo "$SIGN_OUT" >&2; fail "apksigner verify failed"; }
 echo "$SIGN_OUT"

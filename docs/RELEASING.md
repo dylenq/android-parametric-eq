@@ -1,8 +1,10 @@
 # Releasing Paraband
 
-Releases 0.2.0, 0.3.0 and 0.3.1 were published by hand with test-signed APKs, from github.com/dylenq/android-parametric-eq (the git remote is named `github`). No private release keystore exists yet and the three secrets below are not set. These are the steps for a first properly signed release. `<version>` is the `versionName` in `app/build.gradle.kts`.
+Releases 0.2.0 to 0.3.1 were published by hand with test-signed APKs, from github.com/dylenq/android-parametric-eq (the git remote is named `github`). From 0.3.2 on, releases are signed with the private release key, certificate SHA-256 `a54aae63917a6f6b5f968677143a2591ca847642a231f778c4c00434464d3697`. The key is on the maintainer's machine and in their backup; the three secrets below are not set. `<version>` is the `versionName` in `app/build.gradle.kts`.
 
-Until then, a test-signed release must keep the same key, or it will not install over the last one. `scripts/release-apk.sh --test` creates a new key in any checkout that has none, including a new worktree, so copy `build/test-signing/EQ-TEST-ONLY.jks` from the main checkout first. Its certificate SHA-256 is `deb1b68a6740b154e5a33f4f74ed8b2e7f0cdd15d40d3a76150b332079e5ceb9`; compare it with the line the script prints.
+`signing/release.lineage` is the public proof that the old test key (`deb1b68a6740b154e5a33f4f74ed8b2e7f0cdd15d40d3a76150b332079e5ceb9`) handed over to the release key. `scripts/release-apk.sh` adds it to every release APK, so it installs over the test-signed ones. It holds no private key, and the test key is not needed to use it. If the release key is ever replaced before a release uses it, make the file again with `apksigner rotate`.
+
+Google Play: upload the bundle from `./gradlew :app:bundleRelease` and give Play App Signing this same release key ("Change key") before the first open testing or production release. The Play copy then installs over GitHub 0.3.2 or later. It does not install over 0.3.1 or earlier.
 
 The GitHub workflow in `.github/workflows/release.yml` has never completed a run. It was checked statically only (the YAML parses, and `scripts/check-workflow.sh` confirms pinning, permissions and that no secret appears inside a `run:` block). Its first real run may fail for reasons nobody could see in advance, such as the Android command line tools path on the runner image, or how long `cargo install cargo-ndk` takes. It creates a draft release, so nothing becomes public until you press publish.
 
@@ -116,7 +118,6 @@ git push github v<version>
 
 ## Other notes
 
-- A release signed with the private key will not install over 0.2.0, which used the test key. People have to uninstall first, which deletes their settings and presets, so say so in the release notes.
 
 - `core/tests/golden/macos_response.json` (about 2 MB) is needed by the Rust tests and stays in the repository.
 - `spike-tools/` was not renamed on purpose. About 75 files and the project history refer to it by that name.

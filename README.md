@@ -65,11 +65,11 @@ The screenshots come from an Android 17 arm64 emulator. `spike-tools/readme-scre
 
 ## Install
 
-1. Download `Paraband-0.3.2-TESTSIGNED.apk` from the Releases page.
+1. Download `Paraband-0.3.2.apk` from the Releases page.
 2. Open it on your phone. Android asks you to allow installs from your browser or file manager ("unknown sources"). Play Protect may also show a notice about an app it has not seen before.
-3. Or install it from a computer with `adb install Paraband-0.3.2-TESTSIGNED.apk`.
+3. Or install it from a computer with `adb install Paraband-0.3.2.apk`.
 
-Release 0.3.2 is signed with the project's test key, not a release key. The key file is not published: a build from source makes its own key, so it will not install over a downloaded release. Only download the app from this repository's Releases page. A later release signed with a different key will not install over it: uninstall first, which deletes saved settings and presets. To check a downloaded APK, run `apksigner verify --print-certs` and compare the SHA-256 digest with the fingerprint published with the release.
+Release 0.3.2 is the first one signed with the project's private release key. It installs over 0.3.1 and earlier, which used a test key, and keeps your settings and presets. A build from source has a different key and will not install over it. To check a downloaded APK, run `apksigner verify --print-certs` and compare the SHA-256 digest with `a54aae63917a6f6b5f968677143a2591ca847642a231f778c4c00434464d3697`.
 
 ## First run
 
@@ -140,7 +140,7 @@ Not checked (none marked as passed):
 - Changing the output (Bluetooth, headphones) or the sample rate while playing. Paraband re-applies the curve when the list of outputs changes, but that has not been tried with real hardware.
 - The themed (monochrome) app icon, TalkBack, the reduced-motion setting, dynamic colour with real wallpapers, touch and haptic feel, and different keyboards.
 - Devices on Android 9 to 11 (the fallback colours were checked in code only).
-- The release workflow in `.github/workflows/release.yml` has never completed a run (see Releasing below), and a build signed with a real release key has not been made.
+- The release workflow in `.github/workflows/release.yml` has never completed a run (see Releasing below).
 
 ## Privacy
 
@@ -245,7 +245,7 @@ A real release needs your own keystore. Create one with `scripts/create-keystore
 
 ### Releasing
 
-The steps to publish are in [docs/RELEASING.md](docs/RELEASING.md). The GitHub workflow in `.github/workflows/release.yml` has never completed a run: it needs the release-key secrets, which are not set up yet. Releases 0.2.0, 0.3.0 and 0.3.1 were published by hand with the test-signed APK. When it does run, the workflow creates a draft release.
+The steps to publish are in [docs/RELEASING.md](docs/RELEASING.md). The GitHub workflow in `.github/workflows/release.yml` has never completed a run: it needs the release-key secrets, which are not set up yet. Releases up to 0.3.1 were published by hand with a test-signed APK; 0.3.2 is the first signed with the release key. When it does run, the workflow creates a draft release.
 
 ## License
 

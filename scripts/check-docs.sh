@@ -29,7 +29,7 @@ VERSION="$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | 
 grep -qE "^## ${VERSION//./\\.} - [0-9]{4}-[0-9]{2}-[0-9]{2}$" CHANGELOG.md && pass "CHANGELOG has $VERSION entry" || fail "CHANGELOG has $VERSION entry"
 
 BT="${EQ_BUILD_TOOLS:-$HOME/Library/Android/sdk/build-tools/36.0.0}"
-APK="build/release/Paraband-${VERSION}-TESTSIGNED.apk"
+APK="build/release/Paraband-${VERSION}.apk"
 if grep -qiE "no network|no network permission" README.md; then
   if [ -f "$APK" ] && [ -x "$BT/aapt2" ]; then
     if "$BT/aapt2" dump permissions "$APK" 2>&1 | grep -q "android.permission.INTERNET"; then fail "README says no network but the APK lists INTERNET"; else pass "APK has no INTERNET permission (README claims none)"; fi
