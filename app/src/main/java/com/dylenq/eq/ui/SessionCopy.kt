@@ -7,7 +7,7 @@ import com.dylenq.eq.service.SessionState
 object SessionCopy {
     fun stateText(state: SessionState): String = when (state) {
         SessionState.OK -> "Equalizing"
-        SessionState.NO_CONTROL -> "Android didn't give EQ control of this session"
+        SessionState.NO_CONTROL -> "Android didn't give Paraband control of this session"
         SessionState.FAILED -> "The effect couldn't be attached"
         SessionState.SUPPRESSED -> "Covered by global mode"
         SessionState.DISABLED -> "Turned off for this app"

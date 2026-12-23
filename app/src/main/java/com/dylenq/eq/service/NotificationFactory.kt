@@ -38,7 +38,7 @@ object NotificationFactory {
         ).build()
         val b = Notification.Builder(context, EqApp.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_eq)
-            .setContentTitle("EQ")
+            .setContentTitle("Paraband")
             .setContentText(statusText(status))
             .setOngoing(true)
             .setCategory(Notification.CATEGORY_SERVICE)

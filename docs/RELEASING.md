@@ -1,4 +1,4 @@
-# Releasing EQ for Android
+# Releasing Paraband
 
 Releases 0.2.0, 0.3.0 and 0.3.1 were published by hand with test-signed APKs, from github.com/dylenq/android-parametric-eq (the git remote is named `github`). No private release keystore exists yet and the three secrets below are not set. These are the steps for a first properly signed release. `<version>` is the `versionName` in `app/build.gradle.kts`.
 
@@ -50,12 +50,12 @@ export EQ_KEYSTORE_PASSWORD
 bash scripts/release-apk.sh
 ```
 
-5. Read the certificate line the script prints (`Signer #1 certificate SHA-256 digest`). It must not mention `EQ TEST ONLY`. Write the fingerprint down: people who sideload the app can compare it, and it must be identical on every future release. The APK is at `build/release/EQ-<version>.apk`.
+5. Read the certificate line the script prints (`Signer #1 certificate SHA-256 digest`). It must not mention `EQ TEST ONLY`. Write the fingerprint down: people who sideload the app can compare it, and it must be identical on every future release. The APK is at `build/release/Paraband-<version>.apk`.
 
 6. Install it on a real phone and check these things first. None of them has ever been checked on a physical phone; every test so far ran on an Android 17 arm64 emulator.
 
 ```bash
-adb install -r build/release/EQ-<version>.apk
+adb install -r build/release/Paraband-<version>.apk
 ```
 
    - Play audio from a real player (music or a video app). Raise a low band by a lot and confirm you hear the change. Turn the EQ off with the bypass switch and confirm it goes back.
@@ -112,7 +112,7 @@ git tag v<version>
 git push github v<version>
 ```
 
-12. Watch the workflow run in the Actions tab. If it fails, fix the cause and delete and re-push the tag; remember it has never completed a run. When it succeeds it leaves a draft release with `EQ-<version>.apk`. Download that APK, run `apksigner verify --print-certs` on it (`apksigner` is in the Android SDK under `build-tools/36.0.0/`) and compare the fingerprint with step 5, then publish the draft.
+12. Watch the workflow run in the Actions tab. If it fails, fix the cause and delete and re-push the tag; remember it has never completed a run. When it succeeds it leaves a draft release with `Paraband-<version>.apk`. Download that APK, run `apksigner verify --print-certs` on it (`apksigner` is in the Android SDK under `build-tools/36.0.0/`) and compare the fingerprint with step 5, then publish the draft.
 
 ## Other notes
 

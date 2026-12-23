@@ -34,7 +34,7 @@ internal fun LicensesRow(onClick: () -> Unit) {
     ) {
         Text("Licenses", style = MaterialTheme.typography.bodyLarge)
         Text(
-            "Open source software in EQ",
+            "Open source software in Paraband",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

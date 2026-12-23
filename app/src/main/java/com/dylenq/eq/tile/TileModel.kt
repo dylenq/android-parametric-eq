@@ -10,7 +10,7 @@ data class TileModel(val state: State, val label: String, val subtitle: String) 
     val canToggle: Boolean get() = state != State.UNAVAILABLE
 
     companion object {
-        const val LABEL = "EQ"
+        const val LABEL = "Paraband"
         const val ON = "On"
         const val BYPASSED = "Bypassed"
         const val UNAVAILABLE = "Unavailable"

@@ -17,15 +17,15 @@ mkdir -p build/guard-test
 KEEP="$(mktemp -d)"
 trap 'rm -rf "$KEEP"' EXIT
 # release-apk.sh clears stale APKs; set aside any existing build output and put it back afterwards.
-for f in build/release/EQ-*.apk; do [ -e "$f" ] && cp -p "$f" "$KEEP/"; done
-restore() { mkdir -p build/release; for f in "$KEEP"/EQ-*.apk; do [ -e "$f" ] && cp -p "$f" build/release/; done; }
+for f in build/release/Paraband-*.apk; do [ -e "$f" ] && cp -p "$f" "$KEEP/"; done
+restore() { mkdir -p build/release; for f in "$KEEP"/Paraband-*.apk; do [ -e "$f" ] && cp -p "$f" build/release/; done; }
 
 # Case A: no key, no flag
 OUT_A="$(env -u EQ_KEYSTORE_FILE -u EQ_KEYSTORE_PASSWORD -u EQ_KEY_ALIAS -u EQ_KEY_PASSWORD -u CI -u GITHUB_ACTIONS EQ_OFFLINE=1 bash scripts/release-apk.sh 2>&1)"
 RC_A=$?
 [ "$RC_A" -ne 0 ] && pass "A: no-key release exits non-zero ($RC_A)" || fail "A: no-key release exited 0"
 echo "$OUT_A" | grep -q "Release signing is not configured" && pass "A: message 'Release signing is not configured' shown" || fail "A: message missing"
-left="$(ls build/release/EQ-*.apk app/build/outputs/apk/release/*.apk 2>/dev/null || true)"
+left="$(ls build/release/Paraband-*.apk app/build/outputs/apk/release/*.apk 2>/dev/null || true)"
 [ -z "$left" ] && pass "A: no release APK left behind" || fail "A: APK left behind: $left"
 echo "$OUT_A" | grep -qiE 'debug key|unsigned apk' && fail "A: output mentions debug key or unsigned APK" || pass "A: no debug-key or unsigned APK fallback"
 

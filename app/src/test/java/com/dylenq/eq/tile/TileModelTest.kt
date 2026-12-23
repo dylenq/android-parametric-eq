@@ -10,7 +10,7 @@ class TileModelTest {
     @Test fun eqOnIsActive() {
         val m = TileModel.from(ServiceStatus(bypass = false))
         assertEquals(TileModel.State.ACTIVE, m.state)
-        assertEquals("EQ", m.label)
+        assertEquals("Paraband", m.label)
         assertEquals("On", m.subtitle)
         assertTrue(m.canToggle)
     }
@@ -18,7 +18,7 @@ class TileModelTest {
     @Test fun bypassedIsInactive() {
         val m = TileModel.from(ServiceStatus(bypass = true))
         assertEquals(TileModel.State.INACTIVE, m.state)
-        assertEquals("EQ", m.label)
+        assertEquals("Paraband", m.label)
         assertEquals("Bypassed", m.subtitle)
         assertTrue(m.canToggle)
     }

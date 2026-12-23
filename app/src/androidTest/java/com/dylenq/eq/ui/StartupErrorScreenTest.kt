@@ -14,7 +14,7 @@ class StartupErrorScreenTest {
 
     @Test fun explainsTheFailureAndNamesTheCause() {
         rule.host { EqTheme { StartupErrorScreen("UnsatisfiedLinkError") } }
-        rule.compose.onNodeWithText("EQ could not start").assertIsDisplayed()
+        rule.compose.onNodeWithText("Paraband could not start").assertIsDisplayed()
         rule.compose.onNodeWithText("UnsatisfiedLinkError").assertIsDisplayed()
     }
 }

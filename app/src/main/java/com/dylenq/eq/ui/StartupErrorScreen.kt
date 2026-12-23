@@ -21,7 +21,7 @@ fun StartupErrorScreen(reason: String, modifier: Modifier = Modifier) {
             modifier = Modifier.safeDrawingPadding().padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("EQ could not start", style = MaterialTheme.typography.headlineSmall)
+            Text("Paraband could not start", style = MaterialTheme.typography.headlineSmall)
             Text(
                 "The audio engine failed to load, so the equalizer is off and other apps play normally. " +
                     "Reinstalling the app may help. This build may not support this phone's processor.",

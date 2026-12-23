@@ -15,7 +15,7 @@ class EqApp : Application() {
         super.onCreate()
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "EQ service", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL_ID, "Paraband service", NotificationManager.IMPORTANCE_LOW)
         )
     }
 

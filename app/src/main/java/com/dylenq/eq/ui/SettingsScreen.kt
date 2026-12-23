@@ -73,11 +73,11 @@ import kotlinx.coroutines.launch
 const val GLOBAL_MODE_TITLE = "Global mode (legacy)"
 const val GLOBAL_MODE_SUPPORTING =
     "Applies the EQ to all audio on the phone and replaces the per-app effects. It uses a deprecated " +
-        "Android feature and may not work on some phones. If the phone rejects it, EQ turns it off again."
+        "Android feature and may not work on some phones. If the phone rejects it, Paraband turns it off again."
 const val START_ON_BOOT_TITLE = "Start when the phone turns on"
 const val START_ON_BOOT_SUPPORTING =
-    "Starts EQ in the background after the phone restarts, so it's ready when audio plays. " +
-        "Some phones block this until you open EQ once. Off by default."
+    "Starts Paraband in the background after the phone restarts, so it's ready when audio plays. " +
+        "Some phones block this until you open Paraband once. Off by default."
 const val SESSIONS_EMPTY_TITLE = "No audio sessions detected"
 const val SESSIONS_EMPTY_BODY = "Play something in another app. Some apps, such as browsers, may not be detected."
 
@@ -313,7 +313,7 @@ private fun NeedsPermissionBlock(packageName: String, onShizuku: suspend () -> S
             OutlinedButton(
                 onClick = {
                     context.getSystemService(ClipboardManager::class.java)
-                        .setPrimaryClip(ClipData.newPlainText("EQ permission command", command))
+                        .setPrimaryClip(ClipData.newPlainText("Paraband permission command", command))
                     copied = true
                 },
                 modifier = Modifier.heightIn(min = 48.dp).testTag("tracking-copy"),
@@ -611,7 +611,7 @@ private fun EngineBandsRow(line: String) {
 @Composable
 private fun AboutRow(line: String) {
     Column(Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 12.dp).testTag("about-row")) {
-        Text("EQ for Android", style = MaterialTheme.typography.bodyLarge)
+        Text("Paraband", style = MaterialTheme.typography.bodyLarge)
         Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

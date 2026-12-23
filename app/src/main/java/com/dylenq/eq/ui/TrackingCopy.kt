@@ -7,9 +7,9 @@ import com.dylenq.eq.shizuku.GrantResult
 object TrackingCopy {
     const val TITLE = "Track apps that don't announce themselves"
     const val SUPPORTING =
-        "Finds players that never tell EQ they are playing, so the equalizer can reach them too. " +
+        "Finds players that never tell Paraband they are playing, so the equalizer can reach them too. " +
             "It needs one permission that Android only lets you grant from a computer or with Shizuku."
-    const val WHY = "Android keeps this permission out of the normal prompts. EQ only uses it to read which apps are playing sound."
+    const val WHY = "Android keeps this permission out of the normal prompts. Paraband only uses it to read which apps are playing sound."
     const val NEEDS_COMPUTER = "Setup needs a computer once. Connect the phone with USB debugging on, then run the command."
     const val COPY_LABEL = "Copy"
     const val COPIED = "Copied"
@@ -32,6 +32,6 @@ object TrackingCopy {
         is GrantResult.Failed -> if (result.output.isBlank()) "Shizuku could not grant the permission." else "Shizuku could not grant the permission: ${result.output}"
         GrantResult.NotInstalled -> "Shizuku is not installed. Install the Shizuku app, or use the command above."
         GrantResult.NotRunning -> "Shizuku is not running. Open the Shizuku app and start it, then try again."
-        GrantResult.Refused -> "Shizuku refused. Allow EQ in the Shizuku app and try again."
+        GrantResult.Refused -> "Shizuku refused. Allow Paraband in the Shizuku app and try again."
     }
 }

@@ -4,7 +4,7 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$ROOT/spike-tools/env.sh" >/dev/null 2>&1
-APK="${1:-$ROOT/build/release/EQ-0.3.0-TESTSIGNED.apk}"
+APK="${1:-$ROOT/build/release/Paraband-0.3.2-TESTSIGNED.apk}"
 PKG=com.dylenq.eq
 FILE="Test Phones ParametricEQ.txt"
 TMP="$(mktemp -d)"

@@ -55,7 +55,7 @@ fi
 
 # Stale outputs must never pass for a fresh build.
 mkdir -p build/release
-rm -f build/release/EQ-*.apk app/build/outputs/apk/release/*.apk
+rm -f build/release/Paraband-*.apk app/build/outputs/apk/release/*.apk
 
 ./gradlew "${GRADLE_ARGS[@]}" :app:assembleRelease
 
@@ -70,7 +70,7 @@ done
 VERSION="$("$BT/aapt2" dump badging "$APK_SRC" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)"
 VCODE="$("$BT/aapt2" dump badging "$APK_SRC" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" | head -1)"
 [ -n "$VERSION" ] || fail "could not read versionName from the APK"
-OUT="build/release/EQ-${VERSION}${SUFFIX}.apk"
+OUT="build/release/Paraband-${VERSION}${SUFFIX}.apk"
 cp "$APK_SRC" "$OUT"
 
 SIGN_OUT="$("$BT/apksigner" verify --verbose --print-certs "$OUT" 2>&1)" || { echo "$SIGN_OUT" >&2; fail "apksigner verify failed"; }

@@ -37,7 +37,7 @@ const val WAITING_HINT = "Some apps, such as browsers, may not be detected."
 
 /** UI-SPEC "StatusStrip": the first matching row wins. Pure, so the priority is unit tested. */
 fun statusFor(serviceRunning: Boolean, bypass: Boolean, globalMode: Boolean, sessionCount: Int): StatusInfo = when {
-    !serviceRunning -> StatusInfo("EQ is not running", DotRole.ERROR, showStart = true)
+    !serviceRunning -> StatusInfo("Paraband is not running", DotRole.ERROR, showStart = true)
     bypass -> StatusInfo("Bypassed. Audio plays unchanged.", DotRole.OUTLINE)
     globalMode -> StatusInfo("Equalizing all audio", DotRole.PRIMARY)
     sessionCount <= 0 -> StatusInfo("Waiting for audio. Play something in another app.", DotRole.OUTLINE, hint = WAITING_HINT)

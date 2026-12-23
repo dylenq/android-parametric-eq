@@ -8,7 +8,7 @@ import org.junit.Test
 class SessionCopyTest {
     @Test fun stateTextsAreTheUiSpecCopy() {
         assertEquals("Equalizing", SessionCopy.stateText(SessionState.OK))
-        assertEquals("Android didn't give EQ control of this session", SessionCopy.stateText(SessionState.NO_CONTROL))
+        assertEquals("Android didn't give Paraband control of this session", SessionCopy.stateText(SessionState.NO_CONTROL))
         assertEquals("The effect couldn't be attached", SessionCopy.stateText(SessionState.FAILED))
         assertEquals("Covered by global mode", SessionCopy.stateText(SessionState.SUPPRESSED))
         assertEquals("Turned off for this app", SessionCopy.stateText(SessionState.DISABLED))

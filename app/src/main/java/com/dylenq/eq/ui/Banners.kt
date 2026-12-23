@@ -59,10 +59,10 @@ fun selectBanner(
 
 const val RATIONALE_TITLE = "Show a notification?"
 const val RATIONALE_BODY =
-    "EQ runs in the background while other apps play. Android needs a notification so it stays running, " +
+    "Paraband runs in the background while other apps play. Android needs a notification so it stays running, " +
         "and it lets you switch the EQ off from there."
 const val NOTIFICATIONS_OFF_TEXT =
-    "Notifications are off. EQ still works, but you can't switch it off from the notification."
+    "Notifications are off. Paraband still works, but you can't switch it off from the notification."
 
 private val Emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 

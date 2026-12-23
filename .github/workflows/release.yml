@@ -88,13 +88,13 @@ jobs:
             exit 1
           fi
           VERSION="$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)"
-          test -f "build/release/EQ-${VERSION}.apk"
+          test -f "build/release/Paraband-${VERSION}.apk"
 
       - name: Create a draft release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           draft: true
-          files: build/release/EQ-*.apk
+          files: build/release/Paraband-*.apk
           fail_on_unmatched_files: true
           generate_release_notes: true
 

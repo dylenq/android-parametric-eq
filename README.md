@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/icon-512.png" width="96" alt="EQ for Android icon: a light equalizer curve with a blue node on a dark rounded tile">
+<img src="docs/icon-512.png" width="96" alt="Paraband icon: a light equalizer curve with a blue node on a dark rounded tile">
 
-# EQ for Android
+# Paraband
 
 **A system-wide equalizer for other apps' audio on a stock Android phone.**
 
@@ -15,7 +15,7 @@ Download the APK from the [Releases page](https://github.com/dylenq/android-para
 
 </div>
 
-EQ shapes the sound of other apps with Android's `DynamicsProcessing` audio effect. You draw a curve, and the effect is attached to the audio sessions of the apps that announce one. An optional setting also reaches players that never announce. It needs no root, no account and no network access.
+Paraband (called EQ for Android before 0.3.2) shapes the sound of other apps with Android's `DynamicsProcessing` audio effect. You draw a curve, and the effect is attached to the audio sessions of the apps that announce one. An optional setting also reaches players that never announce. It needs no root, no account and no network access.
 
 It has a graphic mode (5, 10, 15 or 31 bands, plus or minus 12 dB per slider) and a parametric mode (up to 16 bands: peak, low shelf, high shelf, low pass and high pass, with frequency, gain up to plus or minus 24 dB, and Q). Both modes share a preamp (down to -24 dB), a limiter, bass and treble controls, a left/right balance, and named presets.
 
@@ -52,34 +52,34 @@ The screenshots come from an Android 17 arm64 emulator. `spike-tools/readme-scre
 - Named presets. Save the whole sound (mode, graphic gains or parametric bands, preamp, bass, treble and balance) under a name, and apply it again later. Four built-in presets (Flat, Bass, Treble and Vocal) cannot be edited; you can rename and delete your own. The title bar shows the active preset, with an "Edited" marker once you change the sound. Applying a preset is one undo step. Import and Export in the preset list read and write AutoEq files: Import accepts a ParametricEQ.txt (filters become parametric bands) or a GraphicEQ.txt (the curve is fitted to your current graphic band count) and saves it as a new preset without overwriting any existing one; Export saves the live parametric EQ as a ParametricEQ.txt. Bass, treble and balance are not part of these files, and Export needs the parametric EQ.
 - Bass and treble shelf controls (plus or minus 12 dB) and a left/right balance control. Balance only turns the opposite channel down, down to a floor of -60 dB.
 - Undo and redo.
-- At start, EQ asks the phone how many bands its audio effect accepts and fits the curve to that grid, and it retries when attaching the effect fails for a moment.
+- At start, Paraband asks the phone how many bands its audio effect accepts and fits the curve to that grid, and it retries when attaching the effect fails for a moment.
 - A bypass switch in the app and in the notification.
 - Your settings are saved and restored.
 - An optional "Start when the phone turns on" setting (off by default).
 - Light and dark themes, and Material You dynamic colour on Android 12 or later.
 - A Settings screen that lists the audio sessions it has detected.
-- Per-app control. The Apps section in Settings lists the apps EQ has seen. Turn EQ off for an app, or give it a preset of its own so it does not follow the live EQ. Global mode ignores these settings.
-- Device presets. The Output devices section in Settings lists the outputs EQ has seen (phone speaker, wired headphones, Bluetooth, USB). Give one a preset and it is applied to the live EQ when you switch to that output; you can still edit it afterwards. A device with no preset keeps the current sound.
-- A Quick Settings tile. Add the EQ tile from the Quick Settings edit screen to turn EQ on or off with one tap.
+- Per-app control. The Apps section in Settings lists the apps Paraband has seen. Turn Paraband off for an app, or give it a preset of its own so it does not follow the live EQ. Global mode ignores these settings.
+- Device presets. The Output devices section in Settings lists the outputs Paraband has seen (phone speaker, wired headphones, Bluetooth, USB). Give one a preset and it is applied to the live EQ when you switch to that output; you can still edit it afterwards. A device with no preset keeps the current sound.
+- A Quick Settings tile. Add the Paraband tile from the Quick Settings edit screen to turn Paraband on or off with one tap.
 - Advanced player tracking (optional, off by default). It reaches players that never announce an audio session, without using global mode. See [Tracking players that do not announce](#tracking-players-that-do-not-announce).
 
 ## Install
 
-1. Download `EQ-0.3.1-TESTSIGNED.apk` from the Releases page.
+1. Download `Paraband-0.3.2-TESTSIGNED.apk` from the Releases page.
 2. Open it on your phone. Android asks you to allow installs from your browser or file manager ("unknown sources"). Play Protect may also show a notice about an app it has not seen before.
-3. Or install it from a computer with `adb install EQ-0.3.1-TESTSIGNED.apk`.
+3. Or install it from a computer with `adb install Paraband-0.3.2-TESTSIGNED.apk`.
 
-Release 0.3.1 is signed with the project's test key, not a private release key. Anyone who builds the project can sign with that key, so only download it from this repository's Releases page. A later release signed with a private key will not install over it: uninstall first, which deletes saved settings and presets. To check a downloaded APK, run `apksigner verify --print-certs` and compare the SHA-256 digest with the fingerprint published with the release.
+Release 0.3.2 is signed with the project's test key, not a release key. The key file is not published: a build from source makes its own key, so it will not install over a downloaded release. Only download the app from this repository's Releases page. A later release signed with a different key will not install over it: uninstall first, which deletes saved settings and presets. To check a downloaded APK, run `apksigner verify --print-certs` and compare the SHA-256 digest with the fingerprint published with the release.
 
 ## First run
 
-1. Open EQ and allow notifications. EQ runs as a foreground service so it can stay attached, and the notification is where the bypass switch lives.
-2. Play audio in another app. EQ attaches to apps that announce an audio session and shows them under Detected audio sessions in Settings.
-3. If an app is not detected, turn on "Global mode (legacy)" in Settings. It applies the EQ to all audio on the phone and replaces the per-app effects. It uses a deprecated Android feature and may not work on some phones; if the phone rejects it, EQ turns it off again. Advanced player tracking, below, is the other way to reach such an app.
+1. Open Paraband and allow notifications. Paraband runs as a foreground service so it can stay attached, and the notification is where the bypass switch lives.
+2. Play audio in another app. Paraband attaches to apps that announce an audio session and shows them under Detected audio sessions in Settings.
+3. If an app is not detected, turn on "Global mode (legacy)" in Settings. It applies the EQ to all audio on the phone and replaces the per-app effects. It uses a deprecated Android feature and may not work on some phones; if the phone rejects it, Paraband turns it off again. Advanced player tracking, below, is the other way to reach such an app.
 
 ## Tracking players that do not announce
 
-Some players never tell the system they are playing, so EQ cannot see them. With "Track apps that don't announce themselves" on, EQ checks which apps are playing whenever playback changes, and attaches to the ones it finds.
+Some players never tell the system they are playing, so Paraband cannot see them. With "Track apps that don't announce themselves" on, Paraband checks which apps are playing whenever playback changes, and attaches to the ones it finds.
 
 This needs the `DUMP` permission, which Android only lets you grant from a computer or with Shizuku. You do it once:
 
@@ -89,28 +89,28 @@ This needs the `DUMP` permission, which Android only lets you grant from a compu
   adb shell pm grant com.dylenq.eq android.permission.DUMP
   ```
 
-- **With Shizuku:** if the Shizuku app is installed and running, tap "Use Shizuku" in Settings. EQ tells you if Shizuku is missing, not running or refuses.
+- **With Shizuku:** if the Shizuku app is installed and running, tap "Use Shizuku" in Settings. Paraband tells you if Shizuku is missing, not running or refuses.
 
-Settings shows the state at all times: off, needs a permission, working, reboot once, or not supported on this phone. No restart is needed after the grant. "Reboot the phone once" means the audio server remembered an earlier refusal; EQ never asks it before the permission is granted, so this should be rare. Apps that announce themselves keep working in every state. Android 9 should report not supported, because its session table is believed to have no user id; no Android 9 device was available to confirm it.
+Settings shows the state at all times: off, needs a permission, working, reboot once, or not supported on this phone. No restart is needed after the grant. "Reboot the phone once" means the audio server remembered an earlier refusal; Paraband never asks it before the permission is granted, so this should be rare. Apps that announce themselves keep working in every state. Android 9 should report not supported, because its session table is believed to have no user id; no Android 9 device was available to confirm it.
 
 ## How it works
 
 A Rust core (`core/`, crate `eq-core`) holds the band model, converts your curve into gains on a fixed grid of about 300 bands, and checks the result against a model of the Android effect. The Kotlin and Jetpack Compose app (`app/`) draws the interface and runs the service that attaches `DynamicsProcessing` to each audio session. The two are joined with UniFFI and built with cargo-ndk.
 
-The effect works on blocks of audio. EQ uses an 85.3 ms block so that narrow filters are accurate, which is also where the added delay comes from.
+The effect works on blocks of audio. Paraband uses an 85.3 ms block so that narrow filters are accurate, which is also where the added delay comes from.
 
 ## Limits and what is not verified
 
-The checks below ran on one Android 17 arm64 emulator. The author has also installed 0.2.0 on one phone and used it without problems, but neither 0.3.0 nor 0.3.1 has been on a physical phone, no structured tests were run on one, and no real player (Spotify, YouTube and so on) has been tested systematically. The list below says what is known to be off and what has not been checked.
+The checks below ran on one Android 17 arm64 emulator. The author has also installed 0.2.0 on one phone and used it without problems, but no release since 0.3.0 has been on a physical phone, no structured tests were run on one, and no real player (Spotify, YouTube and so on) has been tested systematically. The list below says what is known to be off and what has not been checked.
 
 Known limits:
 
 - About 85 ms of delay is added to the audio. This may be noticeable against video.
 - Narrow low-frequency filters are approximate. The effect applies one gain across each block of frequencies, so a narrow peak at 100 Hz can be several dB off (the model gives about 5.7 dB for Q 8), a peak at 200 Hz up to about 1.4 dB, and broad peaks at 50 Hz up to about 0.8 dB. From 500 Hz up the error stays at or below about 0.6 dB for Q 8 and under. These numbers come from a model of the effect that was checked against measurements on the emulator, not from measuring the delivered response of every setting.
-- The curve view draws two lines: the Target you designed and the Actual response EQ expects the effect to deliver, computed from that model. The Actual line was not checked against measured output on a phone.
+- The curve view draws two lines: the Target you designed and the Actual response Paraband expects the effect to deliver, computed from that model. The Actual line was not checked against measured output on a phone.
 - Apps that do not announce an audio session are only reached by advanced player tracking, which needs a one-time grant, or by global mode, which may not work on some phones.
-- Tracking reads the audio server's session table through a hidden Android interface. A future Android version or a phone maker's build could block it or change the format. EQ then reports "not supported" and carries on with the apps that announce.
-- Revoking the permission may not stop the audio server accepting the request until it restarts. EQ checks the permission itself and stops reading when it is gone.
+- Tracking reads the audio server's session table through a hidden Android interface. A future Android version or a phone maker's build could block it or change the format. Paraband then reports "not supported" and carries on with the apps that announce.
+- Revoking the permission may not stop the audio server accepting the request until it restarts. Paraband checks the permission itself and stops reading when it is gone.
 - A per-app preset does not follow the live EQ, and global mode ignores per-app settings because it is one effect on the whole output.
 - Two identical Bluetooth devices count as one output, so they share a device preset. Leaving a device that has a preset does not bring back the previous sound.
 - AutoEq files must be UTF-8 text. Tone and balance are not saved in an exported file, and Export needs the parametric EQ.
@@ -137,25 +137,25 @@ Not checked (none marked as passed):
 - The look of the Quick Settings tile in a real phone's panel. Tile clicks were checked on the emulator.
 - Global mode: whether it is audible, and whether real phones accept it.
 - Start on boot after a real restart, including a phone with a lock screen set.
-- Changing the output (Bluetooth, headphones) or the sample rate while playing. EQ re-applies the curve when the list of outputs changes, but that has not been tried with real hardware.
+- Changing the output (Bluetooth, headphones) or the sample rate while playing. Paraband re-applies the curve when the list of outputs changes, but that has not been tried with real hardware.
 - The themed (monochrome) app icon, TalkBack, the reduced-motion setting, dynamic colour with real wallpapers, touch and haptic feel, and different keyboards.
 - Devices on Android 9 to 11 (the fallback colours were checked in code only).
 - The release workflow in `.github/workflows/release.yml` has never completed a run (see Releasing below), and a build signed with a real release key has not been made.
 
 ## Privacy
 
-EQ declares no network permission. The merged manifest of the built release APK was checked with `aapt2 dump permissions` and does not contain `android.permission.INTERNET`. The permissions it does request are:
+Paraband declares no network permission. The merged manifest of the built release APK was checked with `aapt2 dump permissions` and does not contain `android.permission.INTERNET`. The permissions it does request are:
 
 - `MODIFY_AUDIO_SETTINGS`: needed to attach the effect to the global output mix in global mode.
 - `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_SPECIAL_USE`: to keep the equalizer service running.
 - `POST_NOTIFICATIONS`: to show the service notification (Android 13 and later).
 - `RECEIVE_BOOT_COMPLETED`: for the optional start on boot setting.
 - `moe.shizuku.manager.permission.API_V23`: added by the Shizuku library, for the optional grant through Shizuku. `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is an internal one the build tools add.
-- `DUMP`: only for advanced player tracking, and only once you grant it yourself. Android does not grant it on install. With it, EQ asks the audio server for its status report and uses only the table of audio sessions: session number, process, user id and app name. That report is read in memory, is not saved or sent anywhere, and is never requested unless the setting is on and the permission is granted.
+- `DUMP`: only for advanced player tracking, and only once you grant it yourself. Android does not grant it on install. With it, Paraband asks the audio server for its status report and uses only the table of audio sessions: session number, process, user id and app name. That report is read in memory, is not saved or sent anywhere, and is never requested unless the setting is on and the permission is granted.
 
-The Shizuku library is included for the optional grant. EQ only ever asks Shizuku to run that one grant command for its own package.
+The Shizuku library is included for the optional grant. Paraband only ever asks Shizuku to run that one grant command for its own package.
 
-It does not request `RECORD_AUDIO`, and it does not read or store your audio. Your settings, including the list of apps and output devices EQ has seen, stay in the app's own storage on the phone.
+It does not request `RECORD_AUDIO`, and it does not read or store your audio. Your settings, including the list of apps and output devices Paraband has seen, stay in the app's own storage on the phone.
 
 ## Build from source
 
@@ -235,7 +235,7 @@ Instead of the four `EQ_KEY*` variables you can use a git-ignored `keystore.prop
 
 ### Release builds
 
-A test-signed APK, named `EQ-<version>-TESTSIGNED.apk`:
+A test-signed APK, named `Paraband-<version>-TESTSIGNED.apk`:
 
 ```bash
 scripts/release-apk.sh --test

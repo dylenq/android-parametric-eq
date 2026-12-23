@@ -27,7 +27,7 @@
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
-        android:label="EQ"
+        android:label="Paraband"
         android:theme="@style/Theme.EQ">
         <activity
             android:name=".MainActivity"
@@ -53,7 +53,7 @@
             android:name=".tile.EqTileService"
             android:exported="true"
             android:icon="@drawable/ic_tile_eq"
-            android:label="EQ"
+            android:label="Paraband"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />

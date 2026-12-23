@@ -15,7 +15,7 @@ class StatusBannerLogicTest {
 
     @Test fun serviceStoppedBeatsEverythingAndOffersStart() {
         val i = s(running = false, bypass = true, global = true, n = 3)
-        assertEquals("EQ is not running", i.text)
+        assertEquals("Paraband is not running", i.text)
         assertEquals(DotRole.ERROR, i.dot)
         assertTrue(i.showStart)
     }

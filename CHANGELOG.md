@@ -2,6 +2,12 @@
 
 All notable changes are listed here, in the style of Keep a Changelog.
 
+## 0.3.2 - 2026-12-23
+
+### Changed
+
+- The app is now called Paraband. It was "EQ for Android", shown as "EQ" on the phone. The app ID is still `com.dylenq.eq`, so it installs over 0.3.1 and keeps your settings and presets.
+
 ## 0.3.1 - 2026-12-23
 
 ### Added

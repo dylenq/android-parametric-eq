@@ -90,7 +90,7 @@ class StatusBannerTest {
         host()
         awaitServiceRunning()
         rule.runtime.detach()
-        awaitStatus("EQ is not running")
+        awaitStatus("Paraband is not running")
         compose.onNodeWithTag("status-start").assertIsDisplayed()
 
         rule.runtime.attach()
@@ -120,7 +120,7 @@ class StatusBannerTest {
         host()
         awaitServiceRunning()
         rule.runtime.detach()
-        awaitStatus("EQ is not running")
+        awaitStatus("Paraband is not running")
         compose.onNodeWithTag("status-start").performClick()
         assertEquals(1, starts)
     }
@@ -157,7 +157,7 @@ class StatusBannerTest {
         compose.waitUntil(5_000) { count("banner-rationale") == 1 }
         assertEquals("Show a notification?", text("banner-title"))
         assertEquals(
-            "EQ runs in the background while other apps play. Android needs a notification so it stays running, " +
+            "Paraband runs in the background while other apps play. Android needs a notification so it stays running, " +
                 "and it lets you switch the EQ off from there.",
             text("banner-text"),
         )
@@ -189,7 +189,7 @@ class StatusBannerTest {
         compose.onNodeWithTag("rationale-not-now").performClick()
         compose.waitUntil(5_000) { count("banner-notifications-off") == 1 }
         assertEquals(0, allows)
-        assertEquals("Notifications are off. EQ still works, but you can't switch it off from the notification.", text("banner-text"))
+        assertEquals("Notifications are off. Paraband still works, but you can't switch it off from the notification.", text("banner-text"))
         compose.onNodeWithText("Open settings").assertIsDisplayed()
         compose.onNodeWithText("Dismiss").assertIsDisplayed()
         compose.onNodeWithTag("off-open-settings").performClick()

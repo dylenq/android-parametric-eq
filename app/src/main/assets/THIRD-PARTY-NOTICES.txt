@@ -1,4 +1,4 @@
-EQ for Android
+Paraband
 Copyright (C) 2026 dylenq. Free software under the GNU General Public License, version 3 only.
 Source code: https://github.com/dylenq/android-parametric-eq
 The license text: https://github.com/dylenq/android-parametric-eq/blob/main/LICENSE

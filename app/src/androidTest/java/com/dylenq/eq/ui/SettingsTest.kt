@@ -155,7 +155,7 @@ class SettingsTest {
         rule.launch(); compose.waitForIdle(); openSettings()
         compose.onNodeWithTag("settings-list").performScrollToNode(hasTestTag("about-row"))
         compose.onNodeWithTag("about-row").assertIsDisplayed()
-        compose.onNodeWithText("EQ for Android").assertExists()
+        compose.onNodeWithText("Paraband").assertExists()
         val core = rule.runtime.controller.coreVersion()
         compose.onNodeWithText("core $core", substring = true).assertExists()
         compose.onNodeWithText("GPL-3.0", substring = true).assertExists()
