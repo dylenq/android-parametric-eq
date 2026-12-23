@@ -71,6 +71,16 @@ The screenshots come from an Android 17 arm64 emulator. `spike-tools/readme-scre
 
 Release 0.3.2 is the first one signed with the project's private release key. It installs over 0.3.1 and earlier, which used a test key, and keeps your settings and presets. A build from source has a different key and will not install over it. To check a downloaded APK, run `apksigner verify --print-certs` and compare the SHA-256 digest with `a54aae63917a6f6b5f968677143a2591ca847642a231f778c4c00434464d3697`.
 
+## Help test Paraband on Google Play
+
+Paraband is in closed testing on Google Play. Google needs at least 12 testers for 14 days in a row before it can be released there. To help, on Android 9 or later:
+
+1. Join the [Paraband testers group](https://groups.google.com/g/paraband-testers). Only the developer can see the member list.
+2. With the same Google account, open the [test page](https://play.google.com/apps/testing/com.dylenq.eq) and tap "Become a tester".
+3. Install Paraband from the Google Play link on that page, and stay opted in for at least 14 days.
+
+Tell us your phone model, your music app and what happened in an [issue](https://github.com/dylenq/paraband/issues), or email paraband@yeetserver.org.
+
 ## First run
 
 1. Open Paraband and allow notifications. Paraband runs as a foreground service so it can stay attached, and the notification is where the bypass switch lives.
