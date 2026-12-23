@@ -73,6 +73,7 @@
     graph.append(e); return e;
   });
 
+  let preamp = 0;
   function draw() {
     if (!W) return;
     const cs = bands.map(b => coeffs({ ...b, g: b.g * amount }));
@@ -97,6 +98,7 @@
       widthInput.value = -Math.log2(b.q);
       widthInput.setAttribute('aria-valuetext', 'Q ' + b.q.toFixed(1));
     }
+    preamp = -Math.ceil(Math.max(0, peak - 0.005) * 10) / 10;
     tune(peak);
   }
   function layout() {
@@ -177,6 +179,44 @@
   powerBtn.addEventListener('click', () => {
     on = !on; root.classList.toggle('off', !on);
     powerBtn.textContent = on ? 'EQ on' : 'EQ off'; draw();
+  });
+
+  // Sharing: the points travel in the address, after the #, so they are never sent to a server.
+  const num = v => +v.toFixed(2);
+  const link = () => location.href.split('#')[0] + '#eq=' + bands.map(b => [Math.round(b.f), num(b.g), num(b.q)].join('_')).join(',');
+  function fromLink() {
+    if (!location.hash.startsWith('#eq=')) return false;
+    const rows = location.hash.slice(4).split(',').map(r => r.split('_').map(Number));
+    if (rows.length !== bands.length || rows.some(r => r.length !== 3 || !r.every(Number.isFinite))) return false;
+    settle();
+    rows.forEach(([f, g, q], i) => {
+      bands[i].f = clamp(f, 25, 17000); bands[i].g = clamp(g, -MAX, MAX);
+      if (bands[i].type === 'peaking') bands[i].q = clamp(q, 0.4, 6);
+    });
+    markPreset(null); draw(); return true;
+  }
+  addEventListener('hashchange', fromLink);
+  const say = (btn, text) => {
+    const span = btn.querySelector('span'), old = btn.dataset.label ||= span.textContent;
+    span.textContent = text; clearTimeout(btn.timer); btn.timer = setTimeout(() => { span.textContent = old; }, 2000);
+  };
+  root.querySelector('.share').addEventListener('click', async ev => {
+    const btn = ev.currentTarget, url = link();
+    settle();
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title: 'My equalizer curve', url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); say(btn, 'Link copied'); }
+    catch { location.hash = url.split('#')[1]; say(btn, 'Copy the address'); }
+  });
+  root.querySelector('.save').addEventListener('click', ev => {
+    settle();
+    const kinds = { lowshelf: 'LSC', peaking: 'PK', highshelf: 'HSC' };
+    const text = `Preamp: ${preamp.toFixed(1)} dB\n` + bands.map((b, i) =>
+      `Filter ${i + 1}: ON ${kinds[b.type]} Fc ${Math.round(b.f)} Hz Gain ${b.g.toFixed(1)} dB Q ${b.q.toFixed(2)}\n`).join('');
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    a.href = url; a.download = 'My web curve ParametricEQ.txt'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000); say(ev.currentTarget, 'Saved');
   });
 
   // Sound
@@ -308,5 +348,6 @@
   }
 
   layout();
-  if (!still) glide(p => { amount = p; draw(); }, 1100);
+  if (fromLink()) { amount = 1; draw(); }
+  else if (!still) glide(p => { amount = p; draw(); }, 1100);
 })();

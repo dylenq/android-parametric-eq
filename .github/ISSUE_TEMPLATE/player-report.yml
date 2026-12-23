@@ -1,0 +1,50 @@
+name: Does it work with your music app?
+description: Tell us your phone and music app, and whether the sound changed. Takes about a minute.
+title: "Player report: "
+labels: ["player report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing Paraband. Please don't post your email address or other personal details here, because issues are public. You can also write to paraband@yeetserver.org.
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Galaxy A54, Android 16
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: Music or video app
+      placeholder: Spotify
+    validations:
+      required: true
+  - type: dropdown
+    id: changed
+    attributes:
+      label: Did the sound change when you moved a slider?
+      options:
+        - "Yes"
+        - "Only with player tracking on"
+        - "Only with global mode on"
+        - "No"
+        - "Not sure"
+    validations:
+      required: true
+  - type: dropdown
+    id: output
+    attributes:
+      label: How were you listening?
+      options:
+        - Bluetooth
+        - Wired headphones
+        - USB
+        - Phone speaker
+        - Other
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Crackling, delay, a crash, or something that was hard to find.

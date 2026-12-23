@@ -81,7 +81,9 @@ code { font: .9em ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 .width { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--fg2); min-height: 44px; }
 .width input { width: 112px; height: 24px; margin: 0; accent-color: var(--accent); }
 .width input:disabled { opacity: .4; }
-.read { margin-left: auto; padding-right: 8px; font-size: 15px; color: var(--fg2); font-variant-numeric: tabular-nums; }
+.pass { display: flex; gap: 8px; margin-left: auto; }
+.pass .btn { padding: 0 16px; font-size: 15px; }
+.read { width: 100%; padding: 0 8px; font-size: 15px; color: var(--fg2); font-variant-numeric: tabular-nums; }
 .read b { font-weight: 500; color: var(--fg); }
 
 /* Sections */
@@ -135,7 +137,6 @@ article .actions { margin-top: 24px; }
 
 @media (max-width: 1023px) {
   .db.low { display: none; }
-  .read { margin-left: 0; padding-left: 8px; }
 }
 @media (max-width: 860px) {
   .nav > a:not(.brand) { display: none; }
@@ -161,7 +162,8 @@ article .actions { margin-top: 24px; }
   .seg { width: 100%; }
   .seg button { flex: 1; }
   .seg.power { width: auto; }
-  .read { width: 100%; }
+  .pass { width: 100%; margin: 0; }
+  .pass .btn { flex: 1; }
   .width { padding-left: 8px; }
   .width input { width: 144px; }
   .steps li { grid-template-columns: 32px minmax(0, 1fr); }

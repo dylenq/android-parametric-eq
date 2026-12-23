@@ -25,7 +25,7 @@ Paraband is in closed testing on Google Play, with 9 testers on 24 December 2026
 2. With the same Google account, open the [test page](https://play.google.com/apps/testing/com.dylenq.eq) and tap "Become a tester".
 3. Install Paraband from the Google Play link on that page, and stay opted in for at least 14 days.
 
-Tell us your phone model, your music app and what happened in an [issue](https://github.com/dylenq/paraband/issues), or email paraband@yeetserver.org.
+Then [tell us whether it works with your music app](https://github.com/dylenq/paraband/issues/new?template=player-report.yml). It takes about a minute. You can also email paraband@yeetserver.org. [PLAYERS.md](PLAYERS.md) lists what has been reported so far.
 
 ## What it is
 
@@ -147,7 +147,7 @@ Not checked (none marked as passed):
 - How per-app and device presets sound. The emulator has no audio output, so the parameters sent were checked, not the sound.
 - Device presets with real headphones, Bluetooth or USB. These ran through a fake output source; only the emulator's speaker was seen for real.
 - AutoEq import and export with cloud storage. Both were run through the system file picker on the emulator with the release APK, using the Downloads folder only.
-- Real AutoEq downloads. The files tested have the same shape but were written for the tests.
+- Real AutoEq downloads on a phone. The import code read two real files for the Sennheiser HD 600 (ParametricEQ.txt with 10 filters, and GraphicEQ.txt) on a computer without skipping anything. The other files tested were written for the tests.
 - The look of the Quick Settings tile in a real phone's panel. Tile clicks were checked on the emulator.
 - Global mode: whether it is audible, and whether real phones accept it.
 - Start on boot after a real restart, including a phone with a lock screen set.

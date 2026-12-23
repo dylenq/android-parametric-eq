@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equalizer not working with Spotify or YouTube Music on Android?</title>
+<meta name="description" content="Why an Android equalizer has no effect on some music apps, and five things to try. Includes apps that never announce themselves.">
+<link rel="canonical" href="https://dylenq.github.io/paraband/equalizer-not-working/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../icon-512.png">
+<link rel="preload" href="../fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script src="../menu.js" defer></script>
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paraband">
+<meta property="og:title" content="Equalizer not working with Spotify or YouTube Music on Android?">
+<meta property="og:description" content="Why an Android equalizer has no effect on some music apps, and five things to try. Includes apps that never announce themselves.">
+<meta property="og:url" content="https://dylenq.github.io/paraband/equalizer-not-working/">
+<meta property="og:image" content="https://dylenq.github.io/paraband/img/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="An equalizer curve with five blue points, and the words: Draw a curve and your music apps follow it">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HowTo", "name": "Fix an equalizer that has no effect on a music app on Android", "step": [{"@type": "HowToStep", "name": "Check whether the app is found", "text": "Open your equalizer, then start a song. In Paraband, look at the line under the preset name. If it still says “Waiting for audio”, Android hasn’t told Paraband about your player. Settings has the full list, under Detected audio sessions."}, {"@type": "HowToStep", "name": "Turn off other equalizers", "text": "Close other equalizer apps, and look in your phone’s sound settings for a built-in one. Two at once can get in each other’s way or add up."}, {"@type": "HowToStep", "name": "Look inside your music app", "text": "Some players have their own equalizer or audio effects setting. Try it both on and off, and restart playback after you change it."}, {"@type": "HowToStep", "name": "Turn on player tracking", "text": "This finds players that never announce themselves. It needs a permission that Android only lets you grant from a computer or with the Shizuku app. You do it once, and Settings shows the exact command."}, {"@type": "HowToStep", "name": "Try global mode", "text": "This applies one effect to all sound on the phone. Android has marked the feature as outdated, so some phones may reject it. If yours does, Paraband turns it off again."}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="../"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M2 13c4 0 5-9 9-9s6 13 11 13c4 0 4-4 8-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="4" r="4" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/></svg>Paraband</a><a href="../#test">Join the test</a><a href="../#features">Features</a><a href="../#limits">Limits</a><a href="./">AutoEq guide</a><a href="https://github.com/dylenq/paraband">GitHub</a><details class="menu"><summary>Menu</summary><div><a href="../#test">Join the test</a><a href="../#features">Features</a><a href="../#limits">Limits</a><a href="./">AutoEq guide</a><a href="https://github.com/dylenq/paraband">GitHub</a></div></details></header>
+<main id="main"><article>
+<h1>Equalizer not working with your music app?</h1>
+<p class="lead">On Android, most equalizers can only reach an app that announces when it starts playing. If yours doesn’t, you can move the sliders all day and hear nothing change. Here is how to find out, and what to try.</p>
+<h2>Five things to try</h2>
+<ol class="steps"><li><div><h3>Check whether the app is found</h3><p>Open your equalizer, then start a song. In Paraband, look at the line under the preset name. If it still says “Waiting for audio”, Android hasn’t told Paraband about your player. Settings has the full list, under Detected audio sessions.</p></div></li><li><div><h3>Turn off other equalizers</h3><p>Close other equalizer apps, and look in your phone’s sound settings for a built-in one. Two at once can get in each other’s way or add up.</p></div></li><li><div><h3>Look inside your music app</h3><p>Some players have their own equalizer or audio effects setting. Try it both on and off, and restart playback after you change it.</p></div></li><li><div><h3>Turn on player tracking</h3><p>This finds players that never announce themselves. It needs a permission that Android only lets you grant from a computer or with the Shizuku app. You do it once, and Settings shows the exact command.</p></div></li><li><div><h3>Try global mode</h3><p>This applies one effect to all sound on the phone. Android has marked the feature as outdated, so some phones may reject it. If yours does, Paraband turns it off again.</p></div></li></ol>
+<h2>What the permission lets Paraband see</h2>
+<p>Player tracking uses Android’s DUMP permission. From the report it gives access to, Paraband uses only the list of audio sessions, which says which apps are playing sound. The report isn’t saved, and Paraband has no internet access to send it with. The <a href="https://github.com/dylenq/paraband/blob/main/PRIVACY.md">privacy policy</a> has the details.</p>
+<h2>Which apps work?</h2>
+<p>We don’t know yet for most of them. Paraband is new and is made by one developer with AI coding tools, so we rely on people trying it on their own phones. The <a href="https://github.com/dylenq/paraband/blob/main/PLAYERS.md">list of music apps</a> shows what has been reported so far.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/dylenq/paraband/issues/new?template=player-report.yml">Report your music app</a><a class="btn quiet" href="../#test">Join the Google Play test</a></div>
+</article></main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="../">Home</a><a href="../autoeq-on-android/">AutoEq on Android</a><a href="../equalizer-not-working/">Equalizer not working?</a><a href="https://github.com/dylenq/paraband">Source code</a><a href="https://github.com/dylenq/paraband/releases/latest">Download the APK</a><a href="https://github.com/dylenq/paraband/blob/main/PRIVACY.md">Privacy policy</a><a href="https://dylenq.github.io/macos-parametric-eq/">EQ for Mac</a><a href="mailto:paraband@yeetserver.org">Email</a></nav>
+<p>Paraband is free software under the GPL-3.0 license, made by one developer with AI coding tools. This site sets no cookies and has no analytics. Android and Google Play are trademarks of Google LLC. Paraband is not affiliated with Google, AutoEq or Shizuku.</p></div></footer>
+</body>
+</html>
