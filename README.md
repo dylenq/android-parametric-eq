@@ -25,7 +25,7 @@ It has a graphic mode (5, 10, 15 or 31 bands, plus or minus 12 dB per slider) an
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-parametric-dark.png">
   <img src="docs/screenshot-parametric-light.png" width="320" alt="The Parametric mode with the Desk speakers preset active: a curve with draggable band nodes and a list of bands below">
 </picture>
-<img src="docs/screenshot-settings.png" width="320" alt="Settings further down: the Apps list, Output devices with the phone speaker in use, detected audio sessions, engine bands 512 (measured), version 0.3.2">
+<img src="docs/screenshot-settings.png" width="320" alt="Settings further down: the Apps list, Output devices with the phone speaker in use, detected audio sessions, engine bands 512 (measured), version 0.3.3">
 
 </div>
 
@@ -65,9 +65,9 @@ The screenshots come from an Android 17 arm64 emulator. `spike-tools/readme-scre
 
 ## Install
 
-1. Download `Paraband-0.3.2.apk` from the Releases page.
+1. Download `Paraband-0.3.3.apk` from the Releases page.
 2. Open it on your phone. Android asks you to allow installs from your browser or file manager ("unknown sources"). Play Protect may also show a notice about an app it has not seen before.
-3. Or install it from a computer with `adb install Paraband-0.3.2.apk`.
+3. Or install it from a computer with `adb install Paraband-0.3.3.apk`.
 
 Release 0.3.2 is the first one signed with the project's private release key. It installs over 0.3.1 and earlier, which used a test key, and keeps your settings and presets. A build from source has a different key and will not install over it. To check a downloaded APK, run `apksigner verify --print-certs` and compare the SHA-256 digest with `a54aae63917a6f6b5f968677143a2591ca847642a231f778c4c00434464d3697`.
 
@@ -144,7 +144,7 @@ Not checked (none marked as passed):
 
 ## Privacy
 
-Paraband declares no network permission. The merged manifest of the built release APK was checked with `aapt2 dump permissions` and does not contain `android.permission.INTERNET`. The permissions it does request are:
+Paraband declares no network permission. The full policy is in [PRIVACY.md](PRIVACY.md). The merged manifest of the built release APK was checked with `aapt2 dump permissions` and does not contain `android.permission.INTERNET`. The permissions it does request are:
 
 - `MODIFY_AUDIO_SETTINGS`: needed to attach the effect to the global output mix in global mode.
 - `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_SPECIAL_USE`: to keep the equalizer service running.

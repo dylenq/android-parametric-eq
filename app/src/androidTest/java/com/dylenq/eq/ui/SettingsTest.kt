@@ -175,6 +175,16 @@ class SettingsTest {
         assertFalse(exists("licenses-text"))
     }
 
+    @Test fun privacyRowShowsThePolicy() {
+        rule.launch(); compose.waitForIdle(); openSettings()
+        compose.onNodeWithTag("settings-list").performScrollToNode(hasTestTag("privacy-row"))
+        compose.onNodeWithTag("privacy-row").performClick()
+        compose.waitUntil(5_000) { existsText("does not collect", sub = true) }
+        compose.onNodeWithTag("privacy-text").performScrollToNode(hasText("paraband@yeetserver.org", substring = true))
+        compose.onNodeWithText("Close").performClick(); compose.waitForIdle()
+        assertFalse(exists("privacy-text"))
+    }
+
     @Test fun noFrameDurationOrLatencyControlIsOffered() {
         rule.launch(); compose.waitForIdle(); openSettings()
         assertFalse(existsText("frame", sub = true))

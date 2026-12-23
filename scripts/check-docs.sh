@@ -36,6 +36,8 @@ if grep -qiE "no network|no network permission" README.md; then
   else fail "cannot check INTERNET: $APK or aapt2 missing"; fi
 fi
 
+sed -E 's/^#+ //' PRIVACY.md | cmp -s - app/src/main/assets/PRIVACY-POLICY.txt && pass "in-app privacy policy matches PRIVACY.md" || fail "in-app privacy policy matches PRIVACY.md"
+
 LINKS="$(grep -oE '\]\(([^)#]+)(#[^)]*)?\)' README.md CHANGELOG.md docs/*.md | sed -E 's/^([^:]+):\]\(([^)#]+).*/\1 \2/')"
 while read -r src l; do
   [ -n "${l:-}" ] || continue

@@ -2,6 +2,12 @@
 
 All notable changes are listed here, in the style of Keep a Changelog.
 
+## 0.3.3 - 2026-12-23
+
+### Added
+
+- A privacy policy, under Settings > Privacy policy and in PRIVACY.md. The app still collects nothing.
+
 ## 0.3.2 - 2026-12-23
 
 ### Changed

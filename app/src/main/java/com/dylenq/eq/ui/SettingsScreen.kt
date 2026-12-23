@@ -131,6 +131,8 @@ fun SettingsScreen(
     }
     var licensesOpen by rememberSaveable { mutableStateOf(false) }
     if (licensesOpen) LicensesDialog { licensesOpen = false }
+    var privacyOpen by rememberSaveable { mutableStateOf(false) }
+    if (privacyOpen) PrivacyDialog { privacyOpen = false }
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.surface,
@@ -255,6 +257,7 @@ fun SettingsScreen(
                 item(key = "h-about") { SectionHeader("About") }
                 item(key = "engine-bands") { EngineBandsRow(engineBandsLine) }
                 item(key = "about") { AboutRow(aboutLine) }
+                item(key = "privacy") { PrivacyRow { privacyOpen = true } }
                 item(key = "licenses") { LicensesRow { licensesOpen = true } }
             }
         }
