@@ -3,7 +3,7 @@
 # adb input and uiautomator (a release build has no debug command receiver).
 #   scripts/verify-release-on-emulator.sh <apk-path> [screenshot-out]
 # Instrumented tests run on the debug build, so this is what covers code shrinking (app/proguard-rules.pro):
-# the JNA and UniFFI bridge, attaching to a session, and saving and loading. It uninstalls EQ first.
+# the JNA and UniFFI bridge, attaching to a session, and saving and loading. It uninstalls Paraband first.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -89,9 +89,10 @@ fi
 
 tap_node '^More options$' || die "More options not found"; sleep 1
 tap_node '^Settings$' || die "Settings entry not found"; sleep 2
-if [ -z "$(find_node 'Version '"$VERSION_RX")" ]; then
+for _ in 1 2 3; do
+  [ -z "$(find_node 'Version '"$VERSION_RX")" ] || break
   "$ADB" shell input swipe 540 1800 540 600 300; sleep 1
-fi
+done
 [ -n "$(find_node 'Version '"$VERSION_RX")" ] || die "Settings does not show 'Version $VERSION'"
 mkdir -p "$(dirname "$SHOT")"
 "$ADB" exec-out screencap -p > "$SHOT"

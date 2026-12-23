@@ -2,8 +2,8 @@
 # APK, and runs the tests that need no device. It has no use at runtime: the app is an APK installed
 # on a phone, so there is nothing to host (and no vercel.json or netlify.toml to go with it).
 #
-#   docker build -t eq-android-build .
-#   docker run --rm -v "$PWD:/src" eq-android-build
+#   docker build -t paraband-build .
+#   docker run --rm -v "$PWD:/src" paraband-build
 #
 # The APK lands in app/build/outputs/apk/debug/. Versions match README.md and .github/workflows/.
 FROM eclipse-temurin:25-jdk-noble

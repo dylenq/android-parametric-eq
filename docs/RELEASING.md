@@ -1,6 +1,6 @@
 # Releasing Paraband
 
-Releases 0.2.0 to 0.3.1 were published by hand with test-signed APKs, from github.com/dylenq/android-parametric-eq (the git remote is named `github`). From 0.3.2 on, releases are signed with the private release key, certificate SHA-256 `a54aae63917a6f6b5f968677143a2591ca847642a231f778c4c00434464d3697`. The key is on the maintainer's machine and in their backup; the three secrets below are not set. `<version>` is the `versionName` in `app/build.gradle.kts`.
+Releases 0.2.0 to 0.3.1 were published by hand with test-signed APKs, from github.com/dylenq/paraband (the git remote is named `github`). From 0.3.2 on, releases are signed with the private release key, certificate SHA-256 `a54aae63917a6f6b5f968677143a2591ca847642a231f778c4c00434464d3697`. The key is on the maintainer's machine and in their backup; the three secrets below are not set. `<version>` is the `versionName` in `app/build.gradle.kts`.
 
 `signing/release.lineage` is the public proof that the old test key (`deb1b68a6740b154e5a33f4f74ed8b2e7f0cdd15d40d3a76150b332079e5ceb9`) handed over to the release key. `scripts/release-apk.sh` adds it to every release APK, so it installs over the test-signed ones. It holds no private key, and the test key is not needed to use it. If the release key is ever replaced before a release uses it, make the file again with `apksigner rotate`.
 

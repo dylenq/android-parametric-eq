@@ -12,6 +12,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "eq-android"
+rootProject.name = "paraband"
 include(":app")
 include(":playerstub")

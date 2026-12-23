@@ -50,7 +50,7 @@ internal fun LicensesDialog(onDismiss: () -> Unit) {
             try {
                 assets.open(NOTICES_ASSET).bufferedReader().use { it.readText() }.split("\n\n")
             } catch (_: IOException) {
-                listOf("The license notices could not be read. They are at github.com/dylenq/android-parametric-eq.")
+                listOf("The license notices could not be read. They are at github.com/dylenq/paraband.")
             }
         }
     }

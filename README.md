@@ -6,7 +6,7 @@
 
 **A system-wide equalizer for other apps' audio on a stock Android phone.**
 
-Download the APK from the [Releases page](https://github.com/dylenq/android-parametric-eq/releases/latest). Android 9 or later (minSdk 28). arm64-v8a, armeabi-v7a and x86_64.
+Download the APK from the [Releases page](https://github.com/dylenq/paraband/releases/latest). Android 9 or later (minSdk 28). arm64-v8a, armeabi-v7a and x86_64.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-graphic-dark.png">
@@ -209,11 +209,11 @@ CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs clippy, the Rust 
 No toolchain? The [Dockerfile](Dockerfile) is a build environment that runs the same checks and builds the debug APK. It has not been built yet, because the development machine has no Docker. The app is an APK with no server side, so there is no hosting configuration such as `vercel.json`.
 
 ```bash
-docker build -t eq-android-build .
+docker build -t paraband-build .
 ```
 
 ```bash
-docker run --rm -v "$PWD:/src" eq-android-build
+docker run --rm -v "$PWD:/src" paraband-build
 ```
 
 ### Environment variables
